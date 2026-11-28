@@ -29,6 +29,8 @@ set $noteedditor "obsidian"
 set $clipboardmanager "copyq toggle"
 set $calculator "qalculate-gtk"
 
+set $floating_width "1344px"
+set $floating_height "756px"
 ### Appearance
 # window corner radius in px
 # corner_radius 10
@@ -36,10 +38,14 @@ corner_radius 7
 
 # Window background blur
 # blur off
-blur off
-blur_xray off
+blur on
+# blur_xray off
+# blur_xray on
+# blur on
+# blur_xray on
 blur_passes 1
-blur_radius 2
+# blur_radius 2
+blur_radius 1
 
 # shadows off
 shadows on
@@ -47,6 +53,9 @@ shadows on
 shadows_on_csd on
 shadow_blur_radius 20
 shadow_color #0000007F
+
+# opacity set 0.85
+# for_window [focused] opacity 1
 
 # inactive window fade amount. 0.0 = no dimming, 1.0 = fully dimmed
 default_dim_inactive 0.4
@@ -94,9 +103,10 @@ client.background        $base00
 # Default wallpaper (more resolutions are available in /usr/share/backgrounds/sway/)
 # output * bg /usr/share/backgrounds/sway/Sway_Wallpaper_Blue_1920x1080.png fill
 # output * bg /home/iacchus/Wallpapers/forest.jpg fill
-output * bg /home/iacchus/Wallpapers/forest.jpg center
+#output * bg /home/iacchus/Wallpapers/forest.jpg center
 # output * bg /home/iacchus/Wallpapers/forest_watermark.jpg center
 # output * bg /home/iacchus/Wallpapers/forest_watermark.jpg stretch
+output * bg /home/iacchus/Wallpapers/wallhaven-4yjk37.jpg center
 #
 # Example configuration:
 #
@@ -144,14 +154,33 @@ input type:keyboard {
 input type:pointer {
   middle_emulation enabled
   accel_profile "flat" # disable mouse acceleration (enabled by default; to set it manually, use "adaptive" instead of "flat")
-  pointer_accel 0.80 # set mouse sensitivity (between -1 and 1)
+  # accel_profile "adaptive"
+  pointer_accel 1 # set mouse sensitivity (between -1 and 1)
+  # calibration_matrix 2.0 0.0 0.0 0.0 2.0 0.0
+  calibration_matrix 3.0 0.0 0.0 0.0 3.0 0.0
 }
 
 input type:touchpad {
+  accel_profile "flat"
+  pointer_accel 1
   tap enabled
   natural_scroll enabled
   dwt enabled
+  # calibration_matrix 3.0 0.0 0.0 0.0 3.0 0.0
 }
+
+# input "type:pointing_stick" {
+#     # Ajuste a velocidade (padrão atual está em 1.0, o que pode ser muito rápido)
+#     pointer_accel 0
+#
+#     # Mantém o perfil adaptativo (muda a precisão conforme a força/velocidade)
+#     accel_profile adaptive
+#
+#     # Ativa a rolagem de página segurando o botão do meio
+#     scroll_method on_button_down
+#     scroll_button button2
+#     calibration_matrix 0.1 0.0 0.0 0.0 0.1 0.0
+# }
 
 ### Key bindings
 #
@@ -162,7 +191,8 @@ input type:touchpad {
     bindsym F2 exec $webbrowser
     bindsym F3 exec $noteedditor
     bindsym F4 exec $filemanager
-    bindsym F5 border toggle
+    # bindsym F5 border toggle
+    bindsym F5 exec killall -SIGUSR1 waybar
     # bindsym F6 exec $clipboardmanager
     bindsym F6 exec copyq toggle
     # bindsym F10 exec swaymsg '[app_id=".*"]' focus
@@ -170,60 +200,61 @@ input type:touchpad {
     # bindsym F10 for_window [app_id=".*"] focus
     # bindsym F10 for_window [all] focus
     # bindsym F7 exec "gammastep -O 2750"
-    bindsym F7 exec "/home/iacchus/git-stuff/swaywm-stuff/program-toggle.py gammastep -O 2750"
+    # bindsym F7 exec --no-startup-id ~/.config/sway/gammastep-toggle.sh
+    # bindsym F7 exec pgrep -x gammastep && pkill -x gammastep || gammastep -O 2750 &
+    bindsym F7 exec pgrep -x gammastep && pkill -x gammastep || gammastep -O 2400
+    bindsym F8 exec swaync-client -t
+    # bindsym F7 exec "/home/iacchus/git-stuff/swaywm-stuff/program-toggle.py gammastep -O 2750"
+    bindsym F9 exec "/home/iacchus/git-stuff/swaywm-stuff/focus-prev-next-window.py prev"
+    bindsym F10 exec "/home/iacchus/git-stuff/swaywm-stuff/focus-prev-next-window.py next"
     # bindsym F8 exec ""
     # bindsym F8 reload
-    bindsym F9 exec "/home/iacchus/git-stuff/swaywm-stuff/swaywm-focus-prev-next.py prev"
-    bindsym F10 exec "/home/iacchus/git-stuff/swaywm-stuff/swaywm-focus-prev-next.py next"
+    # bindsym F9 exec "/home/iacchus/git-stuff/swaywm-stuff/swaywm-focus-prev-next-window.py prev"
+    # bindsym F10 exec "/home/iacchus/git-stuff/swaywm-stuff/swaywm-focus-prev-next-window.py next"
+    bindsym F11 exec "/home/iacchus/git-stuff/swaywm-stuff/focus-prev-next-workspace.py prev"
+    bindsym F12 exec "/home/iacchus/git-stuff/swaywm-stuff/focus-prev-next-workspace.py next"
     # bindsym F11 workspace next
     # bindsym F12 workspace prev
     # bindsym F11 move container to workspace prev, workspace prev
     # bindsym F12 move container to workspace next, workspace next
-    bindsym F11 exec "/home/iacchus/git-stuff/swaywm-stuff/move-window-prev-next-workspace.py prev"
-    bindsym F12 exec "/home/iacchus/git-stuff/swaywm-stuff/move-window-prev-next-workspace.py next"
+    # bindsym F11 exec "/home/iacchus/git-stuff/swaywm-stuff/move-window-prev-next-workspace.py prev"
+    # bindsym F12 exec "/home/iacchus/git-stuff/swaywm-stuff/move-window-prev-next-workspace.py next"
+    bindsym Home exec "/home/iacchus/git-stuff/swaywm-stuff/focus-prev-next-window.py prev"
+    bindsym End exec "/home/iacchus/git-stuff/swaywm-stuff/focus-prev-next-window.py next"
+    bindsym Prior exec "/home/iacchus/git-stuff/swaywm-stuff/focus-prev-next-workspace.py prev"
+    bindsym Next  exec "/home/iacchus/git-stuff/swaywm-stuff/focus-prev-next-workspace.py next"
 
-    # bindsym Print exec grim
-    # bindsym Print exec "/home/iacchus/git-stuff/swaywm-stuff/sway-screenshot -m output"
-    bindsym Insert exec "/home/iacchus/git-stuff/swaywm-stuff/sway-screenshot -m region"
-    bindsym $mod+Insert exec "/home/iacchus/git-stuff/swaywm-stuff/sway-screenshot -m output"
-    bindsym Control+Insert exec "/home/iacchus/git-stuff/swaywm-stuff/sway-screenshot -m output"
-    bindsym $mod+Shift+Insert exec "/home/iacchus/git-stuff/swaywm-stuff/sway-screenshot -m window"
-    # bindsym $mod+Print exec grim
-    # bindsym Print exec $term grim -g "$(swaymsg -t get_tree | jq -r '.. | select(.pid? and .visible?) | .rect | \"\(.x),\(.y) \(.width)x\(.height)\"' | slurp)"
+    # bindsym $mod+Left exec "/home/iacchus/git-stuff/swaywm-stuff/move-window-prev-next-workspace.py prev"
+    # bindsym $mod+Right exec "/home/iacchus/git-stuff/swaywm-stuff/move-window-prev-next-workspace.py next"
+    bindsym $mod+Return exec  "/home/iacchus/git-stuff/swaywm-stuff/focus-next-empty-workspace.py"
+    bindsym $mod+Home exec "/home/iacchus/git-stuff/swaywm-stuff/move-window-next-empty-workspace-focus.py"
+    bindsym $mod+End exec "/home/iacchus/git-stuff/swaywm-stuff/move-window-next-empty-workspace-no-focus.py"
+    bindsym $mod+Prior exec "/home/iacchus/git-stuff/swaywm-stuff/move-window-prev-next-workspace.py prev"
+    bindsym $mod+Next exec "/home/iacchus/git-stuff/swaywm-stuff/move-window-prev-next-workspace.py next"
+    bindsym Control+Prior exec "/home/iacchus/git-stuff/swaywm-stuff/move-window-next-empty-workspace-no-focus.py"
+    bindsym Control+Next exec "/home/iacchus/git-stuff/swaywm-stuff/move-window-next-empty-workspace-focus.py"
 
-    bindsym XF86AudioRaiseVolume exec pactl set-sink-volume @DEFAULT_SINK@ +5%
-    bindsym XF86AudioLowerVolume exec pactl set-sink-volume @DEFAULT_SINK@ -5%
-    bindsym XF86AudioMute exec pactl set-sink-mute @DEFAULT_SINK@ toggle
-    bindsym XF86AudioMicMute exec pactl set-source-mute @DEFAULT_SOURCE@ toggle
-    bindsym XF86MonBrightnessDown exec brightnessctl set 5%-
-    bindsym XF86MonBrightnessUp exec brightnessctl set 5%+
+    bindsym Control+Print exec "/home/iacchus/git-stuff/swaywm-stuff/sway-screenshot -m region", "/usr/bin/notify-send 'region screenshot' 'screenshot taken'";
+    bindsym Print exec "/home/iacchus/git-stuff/swaywm-stuff/sway-screenshot -m output", "/usr/bin/notify-send 'whole screen screenshot' 'screenshot taken'";
+    bindsym $mod+Print exec "/home/iacchus/git-stuff/swaywm-stuff/sway-screenshot -m window", "/usr/bin/notify-send 'chosen window screenshot' 'screenshot taken'";
+
     bindsym XF86AudioPlay exec playerctl play-pause
     bindsym XF86AudioPause exec playerctl play-pause
     bindsym XF86AudioNext exec playerctl next
     bindsym XF86AudioPrev exec playerctl previous
     bindsym XF86AudioStop exec playerctl stop
     bindsym XF86Search exec $launcher
+    # bindsym XF86KbdBrightnessUp exec brightnessctl --device='hp::kbd_backlight' set +1
+    # bindsym XF86KbdBrightnessDown exec brightnessctl --device='hp::kbd_backlight' set 1-
 
-    # Start a terminal
-    # bindsym $mod+Return exec $term
+    bindsym XF86AudioRaiseVolume exec swayosd-client --output-volume raise --device alsa_output.pci-0000_03_00.6.analog-stereo.monitor
+    bindsym XF86AudioLowerVolume exec swayosd-client --output-volume lower --device alsa_output.pci-0000_03_00.6.analog-stereo.monitor
+    bindsym XF86AudioMute exec swayosd-client --output-volume mute-toggle --device alsa_output.pci-0000_03_00.6.analog-stereo.monitor
+    bindsym XF86AudioMicMute exec swayosd-client --input-volume mute-toggle --device alsa_input.pci-0000_03_00.6.analog-stereo
+    bindsym XF86MonBrightnessUp exec swayosd-client --brightness raise --device amdgpu_bl1
+    bindsym XF86MonBrightnessDown exec swayosd-client --brightness lower --device amdgpu_bl1
+    bindsym --release Caps_Lock exec swayosd-client --caps-lock
 
-    # Kill focused window
-    bindsym $mod+Shift+q kill
-
-    # Start your launcher
-    # bindsym $mod+d exec $menu
-    bindsym $mod+d exec $launcher
-
-    bindsym $mod+q exec $calculator
-
-    # Start file manager
-    # bindsym $mod+Shift+Return exec $filemanager
-
-    # Drag floating windows by holding down $mod and left mouse button.
-    # Resize them with right mouse button + $mod.
-    # Despite the name, also works for non-floating windows.
-    # Change normal to inverse to use left mouse button for resizing and right
-    # mouse button for dragging.
     floating_maximum_size -1 x -1
     floating_modifier $mod normal
 
@@ -235,30 +266,29 @@ input type:touchpad {
     bindsym $mod+r reload
 
     # Reload Waybar configuration file
-    bindsym $mod+z reload killall -SIGUSR2 waybar       
+    # bindsym $mod+z reload killall -SIGUSR2 waybar
+    # bindsym $mod+z pkill waybar || waybar
+    # bindsym $mod+z exec pkill waybar || waybar
+    # bindsym $mod+z exec killall -SIGUSR1 waybar
+    # bindsym $mod+x kill
 
     # Exit sway (logs you out of your Wayland session)
-    bindsym $mod+Shift+e exec swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -B 'Yes, exit sway' 'swaymsg exit'
+    # bindsym $mod+Shift+e exec swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -B 'Yes, exit sway' 'swaymsg exit'
+    bindsym $mod+e exec swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -B 'Yes, exit sway' 'swaymsg exit'
 
     bindsym $mod+Tab mode swtchr; exec ~/.cargo/bin/swtchr
     bindsym $mod+Shift+Tab mode swtchr; exec ~/.cargo/bin/swtchr
     mode swtchr bindsym Backspace mode default
 
     bindsym $mod+a exec $launcher
-    bindsym $mod+v exec $clipboardmanager
-
-    bindsym KP_Home exec "/home/iacchus/git-stuff/swaywm-stuff/focus-prev-next-window.py prev"
-    bindsym KP_Prior exec "/home/iacchus/git-stuff/swaywm-stuff/focus-prev-next-window.py next"
-    # bindsym KP_Right workspace next
-    bindsym KP_Right exec "/home/iacchus/git-stuff/swaywm-stuff/focus-prev-next-workspace.py next"
-    bindsym KP_Begin exec "/home/iacchus/git-stuff/swaywm-stuff/focus-next-empty-workspace.py"
-    # bindsym KP_Left workspace prev
-    bindsym KP_Left exec "/home/iacchus/git-stuff/swaywm-stuff/focus-prev-next-workspace.py prev"
-    # bindsym KP_Insert bar hidden_state toggle
-    bindsym KP_Insert exec killall -SIGUSR1 waybar
-    bindsym KP_Down sticky toggle
-    bindsym KP_Delete kill
-    bindsym KP_Enter exec $term
+    # bindsym $mod+s exec /home/iacchus/.venv/bin/swaystroke listen
+    bindsym $mod+s sticky toggle
+    bindsym $mod+d exec /home/iacchus/.venv/bin/swaystroke trigger
+    bindsym $mod+z exec $clipboardmanager
+    bindsym $mod+b exec killall -SIGUSR1 waybar
+    bindsym $mod+n exec swaync-client -t
+    bindsym $mod+x kill
+    bindsym --no-repeat $mod+v exec wl-paste --no-newline | wtype -
 
     # /usr/include/linux/input-event-codes.h
     # some codes
@@ -277,24 +307,23 @@ input type:touchpad {
     bindsym --release Control_L [app_id="firefox-nightly" con_id=__focused__] exec ydotool key 29:1 56:1 44:1 44:0 56:0 29:0
     bindsym --release Control_R [app_id="firefox-nightly" con_id=__focused__] exec ydotool key 29:1 56:1 44:1 44:0 56:0 29:0
     bindsym --release ISO_Level3_Shift [app_id="firefox-nightly" con_id=__focused__] exec ydotool key 29:1 38:1 38:0 29:0
+    bindsym --release Menu floating toggle
     # bindsym --release Super_L exec albert toggle
 
-    bindsym KP_Next [app_id="firefox-nightly" con_id=__focused__] exec ydotool key 1:1 1:0 29:1 15:1 15:0 29:0
-    bindsym KP_End [app_id="firefox-nightly" con_id=__focused__] exec ydotool key 1:1 1:0 29:1 42:1 15:1 15:0 42:0 29:0
-    # for_window [app_id="firefox-nightly" con_id=__focused__] bindgesture swipe:3:up exec ydotool key 1:1 1:0 29:1 20:1 20:0 29:0
+    bindsym ISO_Level3_Shift+Left [app_id="firefox-nightly" con_id=__focused__] exec ydotool key 1:1 1:0 29:1 15:1 15:0 29:0
+    bindsym ISO_Level3_Shift+Right [app_id="firefox-nightly" con_id=__focused__] exec ydotool key 1:1 1:0 29:1 42:1 15:1 15:0 42:0 29:0
 
-    # bindgesture swipe:2:right workspace next
-    # bindgesture swipe:2:left workspace prev
+    bindgesture swipe:3:up exec alacritty
+    bindgesture swipe:3:down kill
+    bindgesture swipe:3:right workspace next
+    bindgesture swipe:3:left workspace prev
 
-    bindgesture swipe:3:up [app_id="firefox-nightly" con_id=__focused__] exec ydotool key 1:1 1:0 29:1 20:1 20:0 29:0
-    bindgesture swipe:3:down [app_id="firefox-nightly" con_id=__focused__] exec ydotool key 1:1 1:0 29:1 17:1 17:0 29:0
-    bindgesture swipe:3:right [app_id="firefox-nightly" con_id=__focused__] exec ydotool key 1:1 1:0 29:1 15:1 15:0 29:0
-    bindgesture swipe:3:left [app_id="firefox-nightly" con_id=__focused__] exec ydotool key 1:1 1:0 29:1 42:1 15:1 15:0 42:0 29:0
-
-    bindgesture swipe:4:up exec alacritty
-    bindgesture swipe:4:down kill
-    bindgesture swipe:4:right workspace next
-    bindgesture swipe:4:left workspace prev
+    bindgesture swipe:4:up [app_id="firefox-nightly" con_id=__focused__] exec ydotool key 1:1 1:0 29:1 20:1 20:0 29:0
+    bindgesture swipe:4:down [app_id="firefox-nightly" con_id=__focused__] exec ydotool key 1:1 1:0 29:1 17:1 17:0 29:0
+    bindgesture swipe:4:right [app_id="firefox-nightly" con_id=__focused__] exec ydotool key 1:1 1:0 29:1 15:1 15:0 29:0
+    bindgesture swipe:4:left [app_id="firefox-nightly" con_id=__focused__] exec ydotool key 1:1 1:0 29:1 42:1 15:1 15:0 42:0 29:0
+    # bindgesture hold:3 exec alacritty
+    bindgesture hold:3 exec killall -SIGUSR1 waybar
     # bindgesture pinch:right workspace next
     # bindgesture pinch:left workspace prev
     # bindgesture pinch:outward+left workspace prev
@@ -311,19 +340,40 @@ input type:touchpad {
     #   swipe:left exec ydotool key 1:1 1:0 29:1 42:1 15:1 15:0 42:0 29:0
     # }
 
+# bindsym --whole-window $mod+button1 exec /home/iacchus/.venv/bin/swaystroke trigger --start
+# bindsym --release button1 exec /home/iacchus/.venv/bin/swaystroke trigger --stop
+# bindsym $mod+backslash exec /home/iacchus/.venv/bin/swaystroke trigger --start
+# bindsym --release $mod+backslash exec /home/iacchus/.venv/bin/swaystroke trigger --stop
+
+# # Start drawing the gesture immediately on button press
+# bindsym --whole-window button8 exec swaystroke trigger --start
+bindsym --whole-window button8 exec /home/iacchus/.venv/bin/swaystroke trigger
+# bindsym --whole-window button8 exec /home/iacchus/.venv/bin/swaystroke trigger --start
+# bindsym --whole-window button9 exec pcmanfm
+# # Finish drawing the gesture on button release
+# bindsym --release button8 exec /home/iacchus/.venv/bin/swaystroke trigger --stop
+# bindsym --release --whole-window button8 exec /home/iacchus/.venv/bin/swaystroke trigger --stop
+# bindsym --release --whole-window button8 exec swaystroke trigger --stop
+#
+# # Start drawing the gesture immediately on button press
+# bindsym button9 exec swaystroke trigger --start
+# # Finish drawing the gesture on button release
+# bindsym --release button9 exec swaystroke trigger --stop
+
+# bindsym --whole-window button8 exec pcmanfm
 
 # Moving around:
 #
     # Move your focus around
-    bindsym $mod+$left focus left
-    bindsym $mod+$down focus down
+    # bindsym $mod+$left focus left
+    # bindsym $mod+$down focus down
     bindsym $mod+$up focus up
     bindsym $mod+$right focus right
     # Or use $mod+[up|down|left|right]
-    bindsym $mod+Left focus left
+    # bindsym $mod+Left focus left  # F9
     bindsym $mod+Down focus down
     bindsym $mod+Up focus up
-    bindsym $mod+Right focus right
+    #bindsym $mod+Right focus right  # F10
 
     # Move the focused window with the same, but add Shift
     bindsym $mod+Shift+$left move left
@@ -335,8 +385,8 @@ input type:touchpad {
     # bindsym $mod+Shift+Down move down
     # bindsym $mod+Shift+Up move up
     # bindsym $mod+Shift+Right move right
-    bindsym $mod+Shift+Left move container to workspace prev, workspace prev
-    bindsym $mod+Shift+Right move container to workspace next, workspace next
+    # bindsym $mod+Shift+Left move container to workspace prev, workspace prev
+    # bindsym $mod+Shift+Right move container to workspace next, workspace next
     bindsym $mod+KP_Left move container to workspace prev, workspace prev
     bindsym $mod+KP_Right move container to workspace next, workspace next
 #
@@ -372,13 +422,13 @@ input type:touchpad {
     # You can "split" the current object of your focus with
     # $mod+b or $mod+v, for horizontal and vertical splits
     # respectively.
-    bindsym $mod+b splith
+    # bindsym $mod+b splith
     # bindsym $mod+v splitv
 
     # Switch the current container between different layout styles
-    bindsym $mod+s layout stacking
-    bindsym $mod+w layout tabbed
-    bindsym $mod+e layout toggle split
+    # bindsym $mod+s layout stacking
+    # bindsym $mod+w layout tabbed
+    # bindsym $mod+e layout toggle split
 
     # Make the current focus fullscreen
     bindsym $mod+f fullscreen
@@ -429,29 +479,21 @@ mode "resize" {
 # bindsym $mod+r mode "resize"
 bindsym $mod+Shift+r mode "resize"
 
-for_window [app_id="Alacritty"] {
-  floating enable
-  resize set width 1093 px
-  resize set height 614 px
-}
-for_window [app_id="albert"] floating enable
+for_window [app_id="Alacritty"] floating enable, resize set width 1344px, resize set height 756px
+for_window [app_id="albert"] floating enable, shadows disable, reset
 for_window [app_id="com.github.hluk.copyq"] floating enable
-for_window [app_id="org.kde.neochat"] floating enable
-
-for_window [app_id="org.pulseaudio.pavucontrol"] floating enable
-# for_window [app_id="com.github.hluk.copyq"] floating enable, move scratchpad
-for_window [class="Gimp"] floating enable
-for_window [class="obsidian"] floating enable
-for_window [app_id="opensnitch_ui"] floating enable
-
-for_window [class="Pcmanfm"] floating enable
-for_window [app_id="qalculate-gtk"] floating enable
-
-for_window [app_id="firefox-nightly"] fullscreen enable
-for_window [app_id="com.github.PintaProject.Pinta"] fullscreen enable
-
 for_window [title="Espanso Sync Tool"] floating enable
-assign [title="Espanso Sync Tool"] scratchpad
+for_window [class="Gimp"] floating enable
+for_window [app_id="org.keepassxc.KeePassXC"] floating enable
+for_window [app_id="org.kde.neochat"] floating enable
+for_window [app_id="obsidian"] floating enable
+for_window [class="opensnitch-ui"] floating enable
+for_window [app_id="pcmanfm"] floating enable, resize set width $floating_width, resize set height $floating_height
+for_window [app_id="com.github.PintaProject.Pinta"] fullscreen enable
+for_window [app_id="org.pulseaudio.pavucontrol"] floating enable
+for_window [app_id="qalculate-gtk"] floating enable
+for_window [app_id="qalculate-qt"] floating enable
+for_window [app_id="one.alynx.showmethekey"] floating enable, sticky enable
 
 for_window [window_type="dialog"] floating enable, fullscreen disable
 for_window [window_role="dialog"] floating enable, fullscreen disable
@@ -460,45 +502,51 @@ for_window [title="Save Image"] floating enable, fullscreen disable
 for_window [title="(?:Open|Save) (?:File|Folder|As|Image)"] floating enable, fullscreen disable
 for_window [title="Enter name of file to save to…"] floating enable, fullscreen disable
 
+for_window [title="Picture-in-Picture"] floating enable, fullscreen disable
+
 for_window [shell="xwayland"] title_format "[XWayland] %title"
 
 # Status Bar:
 #
 # Read `man 5 sway-bar` for more information about this section.
-bar {
-    id "waybar"
-    swaybar_command waybar
+# bar {
+#     id "waybar"
+#     swaybar_command waybar
+#
+#     position top
+#
+#     hidden_state hide
+#     mode hide
+#
+#     modifier $mod
+#
+#     gaps 3
+# }
 
-    position top
-    
-    hidden_state hide
-    mode hide
+exec --no-startup-id swaync
 
-    modifier $mod
+exec --no-startup-id /usr/bin/gnome-keyring-daemon --start --components=pkcs11,secrets,ssh
+exec --no-startup-id dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP
 
-    gaps 3
+exec --no-startup-id waybar
 
-    # When the status_command prints a new line to stdout, swaybar updates.
-    # The default just shows the current date and time.
-    # status_command while date +'%Y-%m-%d %X'; do sleep 1; done
+# exec --no-startup-id swayosd-server
 
-    # colors {
-        # statusline #ffffff
-        # background #323232
-        # inactive_workspace #32323200 #32323200 #5c5c5c
-        # inactive_workspace #323232dd #323232dd #5c5c5c
-        # inactive_workspace #323232dd #323232dd #cccccc
-    # }
-}
+exec --no-startup-id opensnitch-ui
+exec --no-startup-id albert
+exec --no-startup-id copyq --start-server
+# exec espanso daemon (Managed by systemd user service)
+exec --no-startup-id ydotoold
+# exec wl-clip-persist --clipboard both
+exec --no-startup-id wl-paste -p --watch wl-copy
 
-exec opensnitch-ui
-exec nm-applet
-exec albert
-exec_always copyq --start-server
-exec espanso start
-exec ydotoold
+exec --no-startup-id nm-applet
+exec --no-startup-id blueman-applet
 
-exec_always ~/.cargo/bin/swtchrd
+exec --no-startup-id kdeconnect-indicator
+
+exec_always --no-startup-id ~/.cargo/bin/swtchrd
+
 
 # interception tools
 # exec_always xcape -t 150 'Control_L=Control_L|Alt_L|z'
