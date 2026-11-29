@@ -1,13 +1,15 @@
-(defvar tooltip_markup "<b>Dica:</b> Teste")
-(defvar tooltip2_markup "<b>Status:</b> Segundo tooltip")
+(defvar tooltip_markup "tooltip")
+(defvar tooltip2_markup "tooltip2")
 
 (defwindow tooltip
   :monitor 0
   :geometry (geometry :x "0px"
-                      :y "40px"
+                      :y "11px"
+                      ; :y "40px"
                       :width "400px"
                       :height "28px"
-                      :anchor "bottom center")
+                      :anchor "top center")
+                      ; :anchor "bottom center")
   :stacking "overlay"
   :focusable false
   (box :class "tooltip-box"
