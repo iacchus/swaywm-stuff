@@ -4,6 +4,8 @@ import os
 
 import i3ipc
 
+from functions import show_tooltip
+
 SWAYSOCK = os.environ['SWAYSOCK']
 SCRATCHPAD_NAME = "__i3_scratch"
 SCRATCHPAD_NAME2 = "scratchpad"
@@ -34,5 +36,7 @@ existing_workspaces.sort()
 empty_workspace = get_next_empty_workspace(workspaces=existing_workspaces)
 
 sway.command(f"workspace number {empty_workspace}")
+
+show_tooltip("focusing", f"next empty workspace, <b>{empty_workspace}</b>")
 
 exit(0)

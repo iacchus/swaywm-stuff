@@ -4,6 +4,8 @@ import os
 
 import i3ipc
 
+from functions import show_tooltip
+
 SWAYSOCK = os.environ['SWAYSOCK']
 SCRATCHPAD_NAME = "__i3_scratch"
 SCRATCHPAD_NAME2 = "scratchpad"
@@ -39,5 +41,6 @@ num_of_containers_in_focused_workspace = len(focused_workspace.descendants())
 to_workspace = get_next_empty_workspace(workspaces=existing_workspaces)
 
 sway.command(f"move container to workspace number {to_workspace}, workspace number {to_workspace}")
+show_tooltip("moving window", f"to next empty workspace, <b>{to_workspace}</b>")
 
 exit(0)
