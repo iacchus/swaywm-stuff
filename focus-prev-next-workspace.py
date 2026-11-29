@@ -72,6 +72,6 @@ elif direction == "prev":
 
 sway.command(f"workspace number {to_workspace}")
 
-show_tooltip("focusing", f"{direction} workspace, <b>{to_workspace}</b>")
+show_tooltip("    focusing", f"{direction} workspace, <b>{to_workspace}</b>")
 
 exit(0)
