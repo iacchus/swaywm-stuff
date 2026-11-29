@@ -7,6 +7,8 @@ import sys
 
 import i3ipc
 
+from functions import show_tooltip
+
 argc = len(sys.argv)
 
 if argc == 2 and sys.argv[1] in ("prev", "next"):
@@ -69,5 +71,7 @@ elif direction == "prev":
 
 
 sway.command(f"workspace number {to_workspace}")
+
+show_tooltip("focusing", f"{direction} workspace, <b>{to_workspace}</b>")
 
 exit(0)
