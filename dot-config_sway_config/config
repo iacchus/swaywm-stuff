@@ -304,6 +304,8 @@ input type:touchpad {
     # 56   KEY_LEFTALT
     # 125  KEY_LEFTMETA
   
+    # bindsym --release $mod exec killall -SIGUSR1 waybar
+    bindsym --release Alt_L exec killall -SIGUSR1 waybar
     bindsym --release Control_L [app_id="firefox-nightly" con_id=__focused__] exec ydotool key 29:1 56:1 44:1 44:0 56:0 29:0
     bindsym --release Control_R [app_id="firefox-nightly" con_id=__focused__] exec ydotool key 29:1 56:1 44:1 44:0 56:0 29:0
     bindsym --release ISO_Level3_Shift [app_id="firefox-nightly" con_id=__focused__] exec ydotool key 29:1 38:1 38:0 29:0
@@ -494,6 +496,8 @@ for_window [app_id="org.pulseaudio.pavucontrol"] floating enable
 for_window [app_id="qalculate-gtk"] floating enable
 for_window [app_id="qalculate-qt"] floating enable
 for_window [app_id="one.alynx.showmethekey"] floating enable, sticky enable
+for_window [app_id="^waydroid.com."] border none, corner_radius 0
+for_window [app_id="Waydroid"] border none, corner_radius 0
 
 for_window [window_type="dialog"] floating enable, fullscreen disable
 for_window [window_role="dialog"] floating enable, fullscreen disable
