@@ -70,6 +70,6 @@ focus_to_id = all_windows_attrs[index2][0]
 focus_to_title = all_windows_attrs[index2][1]
 
 sway.command(f"[con_id={focus_to_id}] focus")
-show_tooltip("focusing", f"{direction} window, <b>{focus_to_title}</b>")
+show_tooltip("<span foreground='#1793d1'></span>    focusing", f"{direction} window, <b>{focus_to_title}</b>")
 
 exit(0)

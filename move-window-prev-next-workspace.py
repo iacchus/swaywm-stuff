@@ -5,6 +5,8 @@ import sys
 
 import i3ipc
 
+from functions import show_tooltip
+
 argc = len(sys.argv)
 
 if argc == 2 and sys.argv[1] in ("prev", "next"):
@@ -62,5 +64,6 @@ else:
 
 sway.command(f"move container to workspace number {to_workspace}, workspace number {to_workspace}")
 #  sway.command(f"workspace number {empty_workspace}")
+show_tooltip("    moving window", f"to {direction} workspace, <b>{to_workspace}</b>")
 
 exit(0)

@@ -37,6 +37,6 @@ empty_workspace = get_next_empty_workspace(workspaces=existing_workspaces)
 
 sway.command(f"workspace number {empty_workspace}")
 
-show_tooltip("focusing", f"next empty workspace, <b>{empty_workspace}</b>")
+show_tooltip("<span foreground='#1793d1'></span>    focusing", f"next empty workspace, <b>{empty_workspace}</b>")
 
 exit(0)
