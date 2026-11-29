@@ -41,6 +41,6 @@ num_of_containers_in_focused_workspace = len(focused_workspace.descendants())
 to_workspace = get_next_empty_workspace(workspaces=existing_workspaces)
 
 sway.command(f"move container to workspace number {to_workspace}, workspace number {to_workspace}")
-show_tooltip("    moving window", f"to next empty workspace, <b>{to_workspace}</b>")
+show_tooltip("<span foreground='#1793d1'></span>    moving window", f"to next empty workspace, <b>{to_workspace}</b>")
 
 exit(0)
