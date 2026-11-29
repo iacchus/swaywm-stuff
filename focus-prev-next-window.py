@@ -34,8 +34,10 @@ focused_id = focused.id
 #  window_id_list = [window.id for window in windows
 #                    if window.type in ("con", "floating_con")]
 
-window_id_title_list = [(window.id, window.app_id) for window in windows
+window_id_title_list = [(window.id, window.name) for window in windows
                   if window.type in ("con", "floating_con")]
+#  window_id_title_list = [(window.id, window.app_id) for window in windows
+#                    if window.type in ("con", "floating_con")]
 
 if direction == "prev":
     #  window_id_list.reverse()
