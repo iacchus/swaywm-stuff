@@ -188,13 +188,15 @@ input type:touchpad {
 #
     #F-keys
     bindsym F1 exec $term
+    bindsym Control+F1 exec foot
     bindsym F2 exec $webbrowser
     bindsym F3 exec $noteedditor
     bindsym F4 exec $filemanager
     # bindsym F5 border toggle
     bindsym F5 exec killall -SIGUSR1 waybar
     # bindsym F6 exec $clipboardmanager
-    bindsym F6 exec copyq toggle
+    # bindsym F6 exec copyq toggle
+    bindsym F6 exec --no-startup-id ~/.config/sway/waydroid-full-ui-toggle.sh
     # bindsym F10 exec swaymsg '[app_id=".*"]' focus
     # bindsym F10 [all] focus next
     # bindsym F10 for_window [app_id=".*"] focus
@@ -211,8 +213,8 @@ input type:touchpad {
     # bindsym F8 reload
     # bindsym F9 exec "/home/iacchus/git-stuff/swaywm-stuff/swaywm-focus-prev-next-window.py prev"
     # bindsym F10 exec "/home/iacchus/git-stuff/swaywm-stuff/swaywm-focus-prev-next-window.py next"
-    bindsym F11 exec "/home/iacchus/git-stuff/swaywm-stuff/focus-prev-next-workspace.py prev"
-    bindsym F12 exec "/home/iacchus/git-stuff/swaywm-stuff/focus-prev-next-workspace.py next"
+    bindsym F11 exec "/home/iacchus/git-stuff/swaywm-stuff/focus-prev-next-workspace-neew.py prev"
+    bindsym F12 exec "/home/iacchus/git-stuff/swaywm-stuff/focus-prev-next-workspace-neew.py next"
     # bindsym F11 workspace next
     # bindsym F12 workspace prev
     # bindsym F11 move container to workspace prev, workspace prev
@@ -285,10 +287,13 @@ input type:touchpad {
     bindsym $mod+s sticky toggle
     bindsym $mod+d exec /home/iacchus/.venv/bin/swaystroke trigger
     bindsym $mod+z exec $clipboardmanager
-    bindsym $mod+b exec killall -SIGUSR1 waybar
+    # bindsym $mod+b exec killall -SIGUSR1 waybar
+    bindsym $mod+b exec kruler
     bindsym $mod+n exec swaync-client -t
     bindsym $mod+x kill
     bindsym --no-repeat $mod+v exec wl-paste --no-newline | wtype -
+    # bindsym --release --no-repeat Shift_R exec wl-paste --no-newline | wtype -
+    bindsym --release --no-repeat ISO_Level3_Shift exec wl-paste --no-newline | wtype -
 
     # /usr/include/linux/input-event-codes.h
     # some codes
@@ -308,7 +313,7 @@ input type:touchpad {
     bindsym --release Alt_L exec killall -SIGUSR1 waybar
     bindsym --release Control_L [app_id="firefox-nightly" con_id=__focused__] exec ydotool key 29:1 56:1 44:1 44:0 56:0 29:0
     bindsym --release Control_R [app_id="firefox-nightly" con_id=__focused__] exec ydotool key 29:1 56:1 44:1 44:0 56:0 29:0
-    bindsym --release ISO_Level3_Shift [app_id="firefox-nightly" con_id=__focused__] exec ydotool key 29:1 38:1 38:0 29:0
+    # bindsym --release ISO_Level3_Shift [app_id="firefox-nightly" con_id=__focused__] exec ydotool key 29:1 38:1 38:0 29:0
     bindsym --release Menu floating toggle
     # bindsym --release Super_L exec albert toggle
 
@@ -485,10 +490,16 @@ for_window [app_id="Alacritty"] floating enable, resize set width 1344px, resize
 for_window [app_id="albert"] floating enable, shadows disable, reset
 for_window [app_id="com.github.hluk.copyq"] floating enable
 for_window [title="Espanso Sync Tool"] floating enable
+for_window [app_id="foot"] floating enable, resize set width 1344px, resize set height 756px
 for_window [class="Gimp"] floating enable
+for_window [app_id="guvcview"] floating enable
+for_window [class="guvcview"] floating enable
 for_window [app_id="org.keepassxc.KeePassXC"] floating enable
+for_window [app_id="org.kde.kruler"] floating enable
 for_window [app_id="org.kde.neochat"] floating enable
-for_window [app_id="obsidian"] floating enable
+for_window [app_id="neovide"] floating enable, resize set width 1344px, resize set height 756px
+for_window [app_id="obsidian"] floating enable, resize set width 1344px, resize set height 756px
+for_window [app_id="md.obsidian.Obsidian"] floating enable, resize set width 1344px, resize set height 756px
 for_window [class="opensnitch-ui"] floating enable
 for_window [app_id="pcmanfm"] floating enable, resize set width $floating_width, resize set height $floating_height
 for_window [app_id="com.github.PintaProject.Pinta"] fullscreen enable
@@ -496,8 +507,9 @@ for_window [app_id="org.pulseaudio.pavucontrol"] floating enable
 for_window [app_id="qalculate-gtk"] floating enable
 for_window [app_id="qalculate-qt"] floating enable
 for_window [app_id="one.alynx.showmethekey"] floating enable, sticky enable
-for_window [app_id="^waydroid.com."] border none, corner_radius 0
-for_window [app_id="Waydroid"] border none, corner_radius 0
+for_window [app_id="(?i)^waydroid"] border none, corner_radius 0, move workspace 99, workspace 99
+# for_window [app_id="(?i)^waydroid"] border none, corner_radius 0, move workspace waydroid
+# for_window [app_id="Waydroid"] border none, corner_radius 0
 
 for_window [window_type="dialog"] floating enable, fullscreen disable
 for_window [window_role="dialog"] floating enable, fullscreen disable
@@ -527,6 +539,8 @@ for_window [shell="xwayland"] title_format "[XWayland] %title"
 #     gaps 3
 # }
 
+exec --no-startup-id eww daemon
+
 exec --no-startup-id swaync
 
 exec --no-startup-id /usr/bin/gnome-keyring-daemon --start --components=pkcs11,secrets,ssh
@@ -549,7 +563,12 @@ exec --no-startup-id blueman-applet
 
 exec --no-startup-id kdeconnect-indicator
 
-exec_always --no-startup-id ~/.cargo/bin/swtchrd
+exec --no-startup-id ksnip
+
+exec --no-startup-id ~/git-stuff/swaywm-stuff/daemon-events.py
+
+# exec_always --no-startup-id ~/.cargo/bin/swtchrd
+exec --no-startup-id ~/.cargo/bin/swtchrd
 
 
 # interception tools
