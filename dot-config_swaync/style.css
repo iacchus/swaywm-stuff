@@ -142,10 +142,11 @@ notificationwindow, blankwindow {
   /* Notification Primary Image */
   -gtk-icon-filter: none;
   -gtk-icon-size: var(--notification-icon-size);
+  -gtk-icon-shadow: 1px 1px 0px #000000;
   /* border-radius: 100px; */
   border-radius: 0px;
   /* Size in px */
-  margin: 4px;
+  margin: 6px;
   margin-right: 18px;
 }
 
@@ -153,8 +154,9 @@ notificationwindow, blankwindow {
   /* Notification app icon (only visible when the primary image is set) */
   -gtk-icon-filter: none;
   -gtk-icon-size: var(--notification-app-icon-size);
-  -gtk-icon-shadow: 0 1px 4px black;
+  -gtk-icon-shadow: 1px 1px 0px #000000;
   margin: 6px;
+  margin-right: 18px;
 }
 
 .notification-row .notification-background .notification .notification-default-action .notification-content .text-box label {

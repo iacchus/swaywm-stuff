@@ -4,12 +4,11 @@
 (defwindow tooltip
   :monitor 0
   :geometry (geometry :x "0px"
-                      :y "11px"
-                      ; :y "40px"
+                      :y "6px"
+                      ; :y "11px"
                       :width "400px"
                       :height "28px"
                       :anchor "top center")
-                      ; :anchor "bottom center")
   :stacking "overlay"
   :focusable false
   (box :class "tooltip-box"
@@ -20,9 +19,9 @@
 
 (defwindow tooltip2
   :monitor 0
-  :geometry (geometry :x "11px"
+  :geometry (geometry :x "6px"
+                      ; :x "11px"
                       :y "11px"
-                      ; :width "400px"
                       :width "28px"
                       :height "600px"
                       :anchor "top left")
