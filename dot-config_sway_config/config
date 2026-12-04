@@ -160,6 +160,24 @@ input type:pointer {
   calibration_matrix 3.0 0.0 0.0 0.0 3.0 0.0
 }
 
+# input type:pointer {
+#   middle_emulation enabled
+#   accel_profile "flat" # disable mouse acceleration (enabled by default; to set it manually, use "adaptive" instead of "flat")
+#   # accel_profile "adaptive"
+#   pointer_accel 1 # set mouse sensitivity (between -1 and 1)
+#   # calibration_matrix 2.0 0.0 0.0 0.0 2.0 0.0
+#   calibration_matrix 3.0 0.0 0.0 0.0 3.0 0.0
+# }
+
+input "13947:6425:USB_Receiver_USB_Receiver" {
+  middle_emulation enabled
+  accel_profile "flat" # disable mouse acceleration (enabled by default; to set it manually, use "adaptive" instead of "flat")
+  # accel_profile "adaptive"
+  pointer_accel 1 # set mouse sensitivity (between -1 and 1)
+  # calibration_matrix 2.0 0.0 0.0 0.0 2.0 0.0
+  calibration_matrix 3.0 0.0 0.0 0.0 3.0 0.0
+}
+
 input type:touchpad {
   accel_profile "flat"
   pointer_accel 1
@@ -168,6 +186,39 @@ input type:touchpad {
   dwt enabled
   # calibration_matrix 3.0 0.0 0.0 0.0 3.0 0.0
 }
+
+output eDP-1 {
+    pos 0 0
+    scale 1
+}
+
+# Configuração fixa da Huion Kamvas 13 (Gen 3)
+output "HAT Kamvas 13 0xF000000E" {
+    mode 1920x1080@60Hz
+    pos 1920 0
+    scale 1
+    max_render_time off
+}
+
+# Mapeamento nativo de fallback para a caneta (caso use sem OpenTabletDriver)
+input type:tablet_tool {
+    map_to_output "HAT Kamvas 13 0xF000000E"
+}
+
+input "0:0:OpenTabletDriver_Virtual_Keyboard" {
+    xkb_layout "us"
+}
+
+input "9580:8200:HUION_Huion_Tablet_GS1333_Pen" events disabled
+input "9580:8200:HUION_Huion_Tablet_GS1333" events disabled
+
+input "0:0:OpenTabletDriver_Virtual_Artist_Tablet" map_to_output "HAT Kamvas 13 0xF000000E"
+input "0:0:OpenTabletDriver_Virtual_Tablet" map_to_output "HAT Kamvas 13 0xF000000E"
+
+# Fixa um workspace dedicado na Kamvas e envia o Krita direto para ele
+workspace 9 output "HAT Kamvas 13 0xF000000E"
+assign [class="org.kde.krita"] workspace 9
+assign [class="krita"] workspace 9
 
 # input "type:pointing_stick" {
 #     # Ajuste a velocidade (padrão atual está em 1.0, o que pode ser muito rápido)
@@ -213,28 +264,47 @@ input type:touchpad {
     # bindsym F8 reload
     # bindsym F9 exec "/home/iacchus/git-stuff/swaywm-stuff/swaywm-focus-prev-next-window.py prev"
     # bindsym F10 exec "/home/iacchus/git-stuff/swaywm-stuff/swaywm-focus-prev-next-window.py next"
-    bindsym F11 exec "/home/iacchus/git-stuff/swaywm-stuff/focus-prev-next-workspace-neew.py prev"
-    bindsym F12 exec "/home/iacchus/git-stuff/swaywm-stuff/focus-prev-next-workspace-neew.py next"
+    # bindsym F11 exec "/home/iacchus/git-stuff/swaywm-stuff/focus-prev-next-workspace-neew.py prev"
+    # bindsym F12 exec "/home/iacchus/git-stuff/swaywm-stuff/focus-prev-next-workspace-neew.py next"
+
+    # Envia a caneta para a tela do notebook (modo mesa sem tela)
+    bindsym F11 exec swaymsg 'input "0:0:OpenTabletDriver_Virtual_Artist_Tablet" map_to_output eDP-1'
+    # Devolve a caneta para a tela da Kamvas 13 (modo pen display)
+    bindsym F12 exec swaymsg 'input "0:0:OpenTabletDriver_Virtual_Artist_Tablet" map_to_output "HAT Kamvas 13 0xF000000E"'
+
     # bindsym F11 workspace next
     # bindsym F12 workspace prev
     # bindsym F11 move container to workspace prev, workspace prev
     # bindsym F12 move container to workspace next, workspace next
     # bindsym F11 exec "/home/iacchus/git-stuff/swaywm-stuff/move-window-prev-next-workspace.py prev"
     # bindsym F12 exec "/home/iacchus/git-stuff/swaywm-stuff/move-window-prev-next-workspace.py next"
-    bindsym Home exec "/home/iacchus/git-stuff/swaywm-stuff/focus-prev-next-window.py prev"
-    bindsym End exec "/home/iacchus/git-stuff/swaywm-stuff/focus-prev-next-window.py next"
-    bindsym Prior exec "/home/iacchus/git-stuff/swaywm-stuff/focus-prev-next-workspace.py prev"
-    bindsym Next  exec "/home/iacchus/git-stuff/swaywm-stuff/focus-prev-next-workspace.py next"
+    # bindsym Home exec "/home/iacchus/git-stuff/swaywm-stuff/focus-prev-next-window.py prev"
+    # bindsym End exec "/home/iacchus/git-stuff/swaywm-stuff/focus-prev-next-window.py next"
+    # bindsym Prior exec "/home/iacchus/git-stuff/swaywm-stuff/focus-prev-next-workspace.py prev"
+    # bindsym Next  exec "/home/iacchus/git-stuff/swaywm-stuff/focus-prev-next-workspace.py next"
+    bindsym Home exec /home/iacchus/.venv/bin/swaywmctl focus-window --direction prev
+    bindsym End exec /home/iacchus/.venv/bin/swaywmctl focus-window --direction next
+    bindsym Prior exec /home/iacchus/.venv/bin/swaywmctl focus-workspace --direction prev
+    bindsym Next  exec /home/iacchus/.venv/bin/swaywmctl focus-workspace --direction next
 
     # bindsym $mod+Left exec "/home/iacchus/git-stuff/swaywm-stuff/move-window-prev-next-workspace.py prev"
     # bindsym $mod+Right exec "/home/iacchus/git-stuff/swaywm-stuff/move-window-prev-next-workspace.py next"
-    bindsym $mod+Return exec  "/home/iacchus/git-stuff/swaywm-stuff/focus-next-empty-workspace.py"
-    bindsym $mod+Home exec "/home/iacchus/git-stuff/swaywm-stuff/move-window-next-empty-workspace-focus.py"
-    bindsym $mod+End exec "/home/iacchus/git-stuff/swaywm-stuff/move-window-next-empty-workspace-no-focus.py"
-    bindsym $mod+Prior exec "/home/iacchus/git-stuff/swaywm-stuff/move-window-prev-next-workspace.py prev"
-    bindsym $mod+Next exec "/home/iacchus/git-stuff/swaywm-stuff/move-window-prev-next-workspace.py next"
-    bindsym Control+Prior exec "/home/iacchus/git-stuff/swaywm-stuff/move-window-next-empty-workspace-no-focus.py"
-    bindsym Control+Next exec "/home/iacchus/git-stuff/swaywm-stuff/move-window-next-empty-workspace-focus.py"
+
+    # bindsym $mod+Return exec  "/home/iacchus/git-stuff/swaywm-stuff/focus-next-empty-workspace.py"
+    # bindsym $mod+Home exec "/home/iacchus/git-stuff/swaywm-stuff/move-window-next-empty-workspace-focus.py"
+    # bindsym $mod+End exec "/home/iacchus/git-stuff/swaywm-stuff/move-window-next-empty-workspace-no-focus.py"
+    # bindsym $mod+Prior exec "/home/iacchus/git-stuff/swaywm-stuff/move-window-prev-next-workspace.py prev"
+    # bindsym $mod+Next exec "/home/iacchus/git-stuff/swaywm-stuff/move-window-prev-next-workspace.py next"
+    # bindsym Control+Prior exec "/home/iacchus/git-stuff/swaywm-stuff/move-window-next-empty-workspace-no-focus.py"
+    # bindsym Control+Next exec "/home/iacchus/git-stuff/swaywm-stuff/move-window-next-empty-workspace-focus.py"
+
+    bindsym $mod+Return exec /home/iacchus/.venv/bin/swaywmctl focus-next-empty-workspace
+    bindsym $mod+Home exec /home/iacchus/.venv/bin/swaywmctl move-window-next-empty-workspace-focus
+    bindsym $mod+End exec /home/iacchus/.venv/bin/swaywmctl move-window-next-empty-workspace-no-focus
+    bindsym $mod+Prior exec /home/iacchus/.venv/bin/swaywmctl move-window-to-workspace --direction prev
+    bindsym $mod+Next exec /home/iacchus/.venv/bin/swaywmctl move-window-to-workspace --direction next
+    bindsym Control+Prior exec /home/iacchus/.venv/bin/swaywmctl move-window-next-empty-workspace-no-focus
+    bindsym Control+Next exec /home/iacchus/.venv/bin/swaywmctl move-window-next-empty-workspace-focus
 
     bindsym Control+Print exec "/home/iacchus/git-stuff/swaywm-stuff/sway-screenshot -m region", "/usr/bin/notify-send 'region screenshot' 'screenshot taken'";
     bindsym Print exec "/home/iacchus/git-stuff/swaywm-stuff/sway-screenshot -m output", "/usr/bin/notify-send 'whole screen screenshot' 'screenshot taken'";
@@ -291,7 +361,9 @@ input type:touchpad {
     bindsym $mod+b exec kruler
     bindsym $mod+n exec swaync-client -t
     bindsym $mod+x kill
-    bindsym --no-repeat $mod+v exec wl-paste --no-newline | wtype -
+    # bindsym --no-repeat $mod+v exec wl-paste --no-newline | wtype -
+
+    bindsym --no-repeat --release $mod+v exec wtype -M shift -k Insert -m shift
     # bindsym --release --no-repeat Shift_R exec wl-paste --no-newline | wtype -
     bindsym --release --no-repeat ISO_Level3_Shift exec wl-paste --no-newline | wtype -
 
@@ -488,10 +560,13 @@ bindsym $mod+Shift+r mode "resize"
 
 for_window [app_id="Alacritty"] floating enable, resize set width 1344px, resize set height 756px
 for_window [app_id="albert"] floating enable, shadows disable, reset
+for_window [app_id="org.gnome.gitlab.somas.Apostrophe"] floating enable, resize set width 1344px, resize set height 756px
 for_window [app_id="com.github.hluk.copyq"] floating enable
+for_window [app_id="com.tomjwatson.Emote"] floating enable, resize set width 1344px, resize set height 756px
 for_window [title="Espanso Sync Tool"] floating enable
 for_window [app_id="foot"] floating enable, resize set width 1344px, resize set height 756px
 for_window [class="Gimp"] floating enable
+for_window [app_id="gucharmap"] floating enable, resize set width 1344px, resize set height 756px
 for_window [app_id="guvcview"] floating enable
 for_window [class="guvcview"] floating enable
 for_window [app_id="org.keepassxc.KeePassXC"] floating enable
@@ -507,6 +582,7 @@ for_window [app_id="org.pulseaudio.pavucontrol"] floating enable
 for_window [app_id="qalculate-gtk"] floating enable
 for_window [app_id="qalculate-qt"] floating enable
 for_window [app_id="one.alynx.showmethekey"] floating enable, sticky enable
+for_window [app_id="it.mijorus.smile"] floating enable
 for_window [app_id="(?i)^waydroid"] border none, corner_radius 0, move workspace 99, workspace 99
 # for_window [app_id="(?i)^waydroid"] border none, corner_radius 0, move workspace waydroid
 # for_window [app_id="Waydroid"] border none, corner_radius 0
