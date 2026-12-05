@@ -2,7 +2,7 @@ window {
   background-color: transparent;
 }
 
-.tooltip_top-box {
+.tooltip_top_eDP-1-box, .tooltip_top_DP-1-box {
   background-color: rgba(30, 30, 46, 0.9);
   color: rgba(255, 255, 255, 0.9);
   border: none;
@@ -12,7 +12,7 @@ window {
   text-shadow: 1px 1px 0px #000000;
 }
 
-.tooltip_left-box {
+.tooltip_left_eDP-1-box, .tooltip_left_DP-1-box {
   background-color: rgba(30, 30, 46, 0.9);
   color: rgba(255, 255, 255, 0.9);
   border: none;
@@ -22,7 +22,7 @@ window {
   text-shadow: -1px 1px 0px #000000;
 }
 
-.tooltip_bottom-box {
+.tooltip_bottom_eDP-1-box, .tooltip_bottom_DP-1-box {
   background-color: rgba(30, 30, 46, 0.9);
   color: rgba(255, 255, 255, 0.9);
   border: none;
@@ -31,3 +31,5 @@ window {
   font-size: 14px;
   text-shadow: 1px 1px 0px #000000;
 }
+
+

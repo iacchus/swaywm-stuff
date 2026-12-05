@@ -1,9 +1,9 @@
-(defvar tooltip_markup "tooltip")
-(defvar tooltip2_markup "tooltip2")
-(defvar tooltip3_markup "tooltip2")
-(defvar tooltip_top_markup "tooltip_top")
-(defvar tooltip_left_markup "tooltip_left")
-(defvar tooltip_bottom_markup "tooltip_bottom")
+(defvar tooltip_top_eDP-1_markup "tooltip_top")
+(defvar tooltip_left_eDP-1_markup "tooltip_left")
+(defvar tooltip_bottom_eDP-1_markup "tooltip_bottom")
+(defvar tooltip_top_DP-1_markup "tooltip_top")
+(defvar tooltip_left_DP-1_markup "tooltip_left")
+(defvar tooltip_bottom_DP-1_markup "tooltip_bottom")
 
 ; (defwindow tooltip
 ;   :monitor 0
@@ -59,7 +59,7 @@
   ;          :wrap false
   ;          :expand true)))
 
-(defwindow tooltip_top
+(defwindow tooltip_top_eDP-1
   :monitor 0
   :geometry (geometry :x "0px"
                       :y "6px"
@@ -69,13 +69,13 @@
                       :anchor "top center")
   :stacking "overlay"
   :focusable false
-  (box :class "tooltip_top-box"
+  (box :class "tooltip_top_eDP-1-box"
        :hexpand true
-    (label :markup tooltip_top_markup
+    (label :markup tooltip_top_eDP-1_markup
            :wrap false
            :expand true)))
 
-(defwindow tooltip_left
+(defwindow tooltip_left_eDP-1
   :monitor 0
   :geometry (geometry :x "6px"
                       ; :x "11px"
@@ -88,15 +88,15 @@
                       ; :anchor "center left")
   :stacking "overlay"
   :focusable false
-  (box :class "tooltip_left-box"
+  (box :class "tooltip_left_eDP-1-box"
        :vexpand true
        :hexpand true
-    (label :markup tooltip_left_markup
+    (label :markup tooltip_left_eDP-1_markup
            :angle 90
            :wrap false
            :expand true)))
 
-(defwindow tooltip_bottom
+(defwindow tooltip_bottom_eDP-1
   :monitor 0
   :geometry (geometry :x "0px"
                       :y "6px"
@@ -107,8 +107,70 @@
   
   :stacking "overlay"
   :focusable false
-  (box :class "tooltip_bottom-box"
+  (box :class "tooltip_bottom_eDP-1-box"
        :hexpand true
-    (label :markup tooltip_bottom_markup
+    (label :markup tooltip_bottom_eDP-1_markup
            :wrap false
            :expand true)))
+
+
+(defwindow tooltip_top_DP-1
+  :monitor 0
+  :geometry (geometry :x "0px"
+                      :y "6px"
+                      ; :y "11px"
+                      :width "400px"
+                      :height "28px"
+                      :anchor "top center")
+  :stacking "overlay"
+  :focusable false
+  (box :class "tooltip_top_DP-1-box"
+       :hexpand true
+    (label :markup tooltip_top_DP-1_markup
+           :wrap false
+           :expand true)))
+
+(defwindow tooltip_left_DP-1
+  :monitor 0
+  :geometry (geometry :x "6px"
+                      ; :x "11px"
+                      :y "11px"
+                      :width "28px"
+                      :height "600px"
+                      :anchor "top left")
+                      ; :anchor "top center")
+                      ; :anchor "top right")
+                      ; :anchor "center left")
+  :stacking "overlay"
+  :focusable false
+  (box :class "tooltip_left_DP-1-box"
+       :vexpand true
+       :hexpand true
+    (label :markup tooltip_left_DP-1_markup
+           :angle 90
+           :wrap false
+           :expand true)))
+
+(defwindow tooltip_bottom_DP-1
+  :monitor 0
+  :geometry (geometry :x "0px"
+                      :y "6px"
+                      ; :y "11px"
+                      :width "400px"
+                      :height "28px"
+                      :anchor "bottom center")
+  
+  :stacking "overlay"
+  :focusable false
+  (box :class "tooltip_bottom_DP-1-box"
+       :hexpand true
+    (label :markup tooltip_bottom_DP-1_markup
+           :wrap false
+           :expand true)))
+
+
+
+
+
+
+
