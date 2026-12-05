@@ -1,7 +1,65 @@
 (defvar tooltip_markup "tooltip")
 (defvar tooltip2_markup "tooltip2")
+(defvar tooltip3_markup "tooltip2")
+(defvar tooltip_top_markup "tooltip_top")
+(defvar tooltip_left_markup "tooltip_left")
+(defvar tooltip_bottom_markup "tooltip_bottom")
 
-(defwindow tooltip
+; (defwindow tooltip
+;   :monitor 0
+;   :geometry (geometry :x "0px"
+;                       :y "6px"
+;                       ; :y "11px"
+;                       :width "400px"
+;                       :height "28px"
+;                       :anchor "top center")
+;   :stacking "overlay"
+;   :focusable false
+;   (box :class "tooltip-box"
+;        :hexpand true
+;     (label :markup tooltip_markup
+;            :wrap false
+;            :expand true)))
+
+; (defwindow tooltip2
+;   :monitor 0
+;   :geometry (geometry :x "6px"
+;                       ; :x "11px"
+;                       :y "11px"
+;                       :width "28px"
+;                       :height "600px"
+;                       :anchor "top left")
+;                       ; :anchor "top center")
+;                       ; :anchor "top right")
+;                       ; :anchor "center left")
+;   :stacking "overlay"
+;   :focusable false
+;   (box :class "tooltip2-box"
+;        :vexpand true
+;        :hexpand true
+;     (label :markup tooltip2_markup
+;            :angle 90
+;            :wrap false
+;            :expand true)))
+
+; (defwindow tooltip3
+;   :monitor 0
+;   :geometry (geometry :x "0px"
+;                       :y "6px"
+;                       ; :y "11px"
+;                       :width "400px"
+;                       :height "28px"
+;                       :anchor "bottom center")
+;
+  ; :stacking "overlay"
+  ; :focusable false
+  ; (box :class "tooltip3-box"
+  ;      :hexpand true
+  ;   (label :markup tooltip3_markup
+  ;          :wrap false
+  ;          :expand true)))
+
+(defwindow tooltip_top
   :monitor 0
   :geometry (geometry :x "0px"
                       :y "6px"
@@ -11,13 +69,13 @@
                       :anchor "top center")
   :stacking "overlay"
   :focusable false
-  (box :class "tooltip-box"
+  (box :class "tooltip_top-box"
        :hexpand true
-    (label :markup tooltip_markup
+    (label :markup tooltip_top_markup
            :wrap false
            :expand true)))
 
-(defwindow tooltip2
+(defwindow tooltip_left
   :monitor 0
   :geometry (geometry :x "6px"
                       ; :x "11px"
@@ -30,10 +88,27 @@
                       ; :anchor "center left")
   :stacking "overlay"
   :focusable false
-  (box :class "tooltip2-box"
+  (box :class "tooltip_left-box"
        :vexpand true
        :hexpand true
-    (label :markup tooltip2_markup
+    (label :markup tooltip_left_markup
            :angle 90
+           :wrap false
+           :expand true)))
+
+(defwindow tooltip_bottom
+  :monitor 0
+  :geometry (geometry :x "0px"
+                      :y "6px"
+                      ; :y "11px"
+                      :width "400px"
+                      :height "28px"
+                      :anchor "bottom center")
+  
+  :stacking "overlay"
+  :focusable false
+  (box :class "tooltip_bottom-box"
+       :hexpand true
+    (label :markup tooltip_bottom_markup
            :wrap false
            :expand true)))

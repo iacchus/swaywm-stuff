@@ -2,7 +2,7 @@ window {
   background-color: transparent;
 }
 
-.tooltip-box {
+.tooltip_top-box {
   background-color: rgba(30, 30, 46, 0.9);
   color: rgba(255, 255, 255, 0.9);
   border: none;
@@ -12,7 +12,7 @@ window {
   text-shadow: 1px 1px 0px #000000;
 }
 
-.tooltip2-box {
+.tooltip_left-box {
   background-color: rgba(30, 30, 46, 0.9);
   color: rgba(255, 255, 255, 0.9);
   border: none;
@@ -20,4 +20,14 @@ window {
   padding: 14px 6px;
   font-size: 14px;
   text-shadow: -1px 1px 0px #000000;
+}
+
+.tooltip_bottom-box {
+  background-color: rgba(30, 30, 46, 0.9);
+  color: rgba(255, 255, 255, 0.9);
+  border: none;
+  border-radius: 6px;
+  padding: 6px 14px;
+  font-size: 14px;
+  text-shadow: 1px 1px 0px #000000;
 }
