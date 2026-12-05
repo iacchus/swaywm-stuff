@@ -67,7 +67,7 @@ dim_inactive_colors.urgent #900000FF
 scratchpad_minimize disable
 
 # border pixel 1
-default_border pixel 1
+default_border pixel 0
 default_floating_border pixel 1
 
 # https://www.reddit.com/r/swaywm/comments/1b72ve8/color_of_the_window_borders/
@@ -298,13 +298,13 @@ assign [class="krita"] workspace 9
     # bindsym Control+Prior exec "/home/iacchus/git-stuff/swaywm-stuff/move-window-next-empty-workspace-no-focus.py"
     # bindsym Control+Next exec "/home/iacchus/git-stuff/swaywm-stuff/move-window-next-empty-workspace-focus.py"
 
-    bindsym $mod+Return exec /home/iacchus/.venv/bin/swaywmctl focus-next-empty-workspace
-    bindsym $mod+Home exec /home/iacchus/.venv/bin/swaywmctl move-window-next-empty-workspace-focus
-    bindsym $mod+End exec /home/iacchus/.venv/bin/swaywmctl move-window-next-empty-workspace-no-focus
-    bindsym $mod+Prior exec /home/iacchus/.venv/bin/swaywmctl move-window-to-workspace --direction prev
-    bindsym $mod+Next exec /home/iacchus/.venv/bin/swaywmctl move-window-to-workspace --direction next
-    bindsym Control+Prior exec /home/iacchus/.venv/bin/swaywmctl move-window-next-empty-workspace-no-focus
-    bindsym Control+Next exec /home/iacchus/.venv/bin/swaywmctl move-window-next-empty-workspace-focus
+    bindsym $mod+Return exec /home/iacchus/.venv/bin/swaywmctl focus-empty-workspace
+    bindsym $mod+Home exec /home/iacchus/.venv/bin/swaywmctl move-window-to-workspace --direction empty --focus
+    bindsym $mod+End exec /home/iacchus/.venv/bin/swaywmctl move-window-to-workspace --direction empty --no-focus
+    bindsym $mod+Prior exec /home/iacchus/.venv/bin/swaywmctl move-window-to-workspace --direction prev --focus
+    bindsym $mod+Next exec /home/iacchus/.venv/bin/swaywmctl move-window-to-workspace --direction next --focus
+    bindsym Control+Prior exec /home/iacchus/.venv/bin/swaywmctl move-window-next-empty-workspace --no-focus
+    bindsym Control+Next exec /home/iacchus/.venv/bin/swaywmctl move-window-next-empty-workspace --focus
 
     bindsym Control+Print exec "/home/iacchus/git-stuff/swaywm-stuff/sway-screenshot -m region", "/usr/bin/notify-send 'region screenshot' 'screenshot taken'";
     bindsym Print exec "/home/iacchus/git-stuff/swaywm-stuff/sway-screenshot -m output", "/usr/bin/notify-send 'whole screen screenshot' 'screenshot taken'";
@@ -365,8 +365,9 @@ assign [class="krita"] workspace 9
 
     bindsym --no-repeat --release $mod+v exec wtype -M shift -k Insert -m shift
     # bindsym --release --no-repeat Shift_R exec wl-paste --no-newline | wtype -
-    bindsym --release --no-repeat ISO_Level3_Shift exec wl-paste --no-newline | wtype -
+    # bindsym --release --no-repeat ISO_Level3_Shift exec wl-paste --no-newline | wtype -
 
+    bindsym --release --no-repeat ISO_Level3_Shift exec killall -SIGUSR1 waybar
     # /usr/include/linux/input-event-codes.h
     # some codes
     #  1   KEY ESC
@@ -382,7 +383,7 @@ assign [class="krita"] workspace 9
     # 125  KEY_LEFTMETA
   
     # bindsym --release $mod exec killall -SIGUSR1 waybar
-    bindsym --release Alt_L exec killall -SIGUSR1 waybar
+    # bindsym --release Alt_L exec killall -SIGUSR1 waybar
     bindsym --release Control_L [app_id="firefox-nightly" con_id=__focused__] exec ydotool key 29:1 56:1 44:1 44:0 56:0 29:0
     bindsym --release Control_R [app_id="firefox-nightly" con_id=__focused__] exec ydotool key 29:1 56:1 44:1 44:0 56:0 29:0
     # bindsym --release ISO_Level3_Shift [app_id="firefox-nightly" con_id=__focused__] exec ydotool key 29:1 38:1 38:0 29:0
