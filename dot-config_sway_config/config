@@ -270,8 +270,8 @@ assign [class="krita"] workspace 9
     bindsym $mod+End exec /home/iacchus/.venv/bin/swaywmctl move-window-to-workspace --direction empty --no-focus
     bindsym $mod+Prior exec /home/iacchus/.venv/bin/swaywmctl move-window-to-workspace --direction prev --focus
     bindsym $mod+Next exec /home/iacchus/.venv/bin/swaywmctl move-window-to-workspace --direction next --focus
-    bindsym Control+Prior exec /home/iacchus/.venv/bin/swaywmctl move-window-next-empty-workspace --no-focus
-    bindsym Control+Next exec /home/iacchus/.venv/bin/swaywmctl move-window-next-empty-workspace --focus
+    bindsym Control+Prior exec /home/iacchus/.venv/bin/swaywmctl move-window-to-output --no-focus
+    bindsym Control+Next exec /home/iacchus/.venv/bin/swaywmctl move-window-to-output --focus
 
     bindsym Control+Print exec "/home/iacchus/git-stuff/swaywm-stuff/sway-screenshot -m region", "/usr/bin/notify-send 'region screenshot' 'screenshot taken'";
     bindsym Print exec "/home/iacchus/git-stuff/swaywm-stuff/sway-screenshot -m output", "/usr/bin/notify-send 'whole screen screenshot' 'screenshot taken'";

@@ -1,0 +1,78 @@
+(defvar tooltip_top_markup "tooltip_top")
+(defvar tooltip_left_markup "tooltip_left")
+(defvar tooltip_bottom_markup "tooltip_bottom")
+
+(defvar tooltip_bottom_items "[]")
+
+(defwindow tooltip_top
+  :monitor 0
+  :geometry (geometry :x "0px"
+                      :y "6px"
+                      ; :y "11px"
+                      :width "400px"
+                      :height "28px"
+                      :anchor "top center")
+  :stacking "overlay"
+  :focusable false
+  (box :class "tooltip_top-box"
+       :hexpand true
+    (label :markup tooltip_top_markup
+           :wrap false
+           :expand true)))
+
+(defwindow tooltip_left
+  :monitor 0
+  :geometry (geometry :x "6px"
+                      ; :x "11px"
+                      :y "11px"
+                      :width "28px"
+                      :height "600px"
+                      :anchor "top left")
+                      ; :anchor "top center")
+                      ; :anchor "top right")
+                      ; :anchor "center left")
+  :stacking "overlay"
+  :focusable false
+  (box :class "tooltip_left-box"
+       :vexpand true
+       :hexpand true
+    (label :markup tooltip_left_markup
+           :angle 90
+           :wrap false
+           :expand true)))
+
+
+; (defwindow tooltip_bottom
+;   :monitor 0
+;   :geometry (geometry :x "0px"
+;                       :y "6px"
+;                       ; :y "11px"
+;                       :width "400px"
+;                       :height "28px"
+;                       :anchor "bottom center")
+;
+;   :stacking "overlay"
+;   :focusable false
+;   (box :class "tooltip_bottom-box"
+;        :hexpand true
+;     (label :markup tooltip_bottom_markup
+;            :wrap false
+;            :expand true)))
+
+
+(defwindow tooltip_bottom
+  :monitor 0
+  :geometry (geometry :x "0px"
+                      :y "6px"
+                      :width "400px"
+                      :height "28px"
+                      :anchor "bottom center")
+  :stacking "overlay"
+  :focusable false
+  (box :class "tooltip_bottom-box"
+       :space-evenly false
+       :halign "center"
+       :spacing 6
+    (for item in tooltip_bottom_items
+      (label :class "ws-item ${item.class}"
+             :text {item.text}))))

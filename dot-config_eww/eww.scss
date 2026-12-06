@@ -33,3 +33,64 @@ window {
 }
 
 
+// window,
+// .tooltip_bottom-box {
+//   background-color: transparent;
+// }
+
+.ws-item {
+  padding: 2px 8px;
+  border-radius: 6px; // Cantos arredondados
+}
+
+.selected {
+  background-color: rgba(255, 255, 255, 0.8); // #ffffffcc
+  color: #333333;
+  font-weight: 900;
+}
+
+.output_active {
+  background-color: rgba(204, 255, 204, 0.8); // #ccffcccc
+  color: #333333;
+  font-weight: 900;
+}
+
+.output {
+  color: #cccccc;
+  font-weight: 300;
+}
+
+.workspace {
+  color: #cccccc;
+  font-weight: 600;
+}
+
+.separator {
+  color: #666666;
+  font-weight: 300;
+  padding: 2px 2px;
+}
+
+.tt-item {
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.icon {
+  color: #1793d1; // Azul do Arch que você usava
+  font-size: 15px;
+  padding: 2px 4px;
+}
+
+.label {
+  color: #cccccc;
+  font-weight: 400;
+  padding: 2px 2px;
+}
+
+.value-pill {
+  background-color: rgba(255, 255, 255, 0.8);
+  color: #333333;
+  font-weight: 900;
+  text-shadow: none;
+}
