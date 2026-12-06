@@ -151,6 +151,11 @@ input type:keyboard {
   xkb_options grp:rctrl_toggle;
 }
 
+# Huion
+input "1:1:OTD_Script_Pass-Through" {
+    xkb_layout "us"
+}
+
 input type:pointer {
   middle_emulation enabled
   accel_profile "flat" # disable mouse acceleration (enabled by default; to set it manually, use "adaptive" instead of "flat")
@@ -461,10 +466,10 @@ bindsym --whole-window button8 exec /home/iacchus/.venv/bin/swaystroke trigger
     bindsym $mod+Shift+$up move up
     bindsym $mod+Shift+$right move right
     # Ditto, with arrow keys
-    # bindsym $mod+Shift+Left move left
-    # bindsym $mod+Shift+Down move down
-    # bindsym $mod+Shift+Up move up
-    # bindsym $mod+Shift+Right move right
+    bindsym $mod+Shift+Left move left
+    bindsym $mod+Shift+Down move down
+    bindsym $mod+Shift+Up move up
+    bindsym $mod+Shift+Right move right
     # bindsym $mod+Shift+Left move container to workspace prev, workspace prev
     # bindsym $mod+Shift+Right move container to workspace next, workspace next
     bindsym $mod+KP_Left move container to workspace prev, workspace prev
@@ -623,7 +628,7 @@ exec --no-startup-id swaync
 exec --no-startup-id /usr/bin/gnome-keyring-daemon --start --components=pkcs11,secrets,ssh
 exec --no-startup-id dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP
 
-exec --no-startup-id waybar
+exec_always --no-startup-id waybar
 
 # exec --no-startup-id swayosd-server
 
@@ -642,7 +647,8 @@ exec --no-startup-id kdeconnect-indicator
 
 exec --no-startup-id ksnip
 
-exec --no-startup-id ~/git-stuff/swaywm-stuff/daemon-events.py
+exec --no-startup-id ~/git-stuff/swaywmctl/alt/daemon-events.py
+exec_always --no-startup-id /home/iacchus/scripts/sway_tablet_autoswitch.sh
 
 # exec_always --no-startup-id ~/.cargo/bin/swtchrd
 exec --no-startup-id ~/.cargo/bin/swtchrd

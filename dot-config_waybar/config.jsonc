@@ -31,7 +31,10 @@
         "sway/scratchpad",
         "custom/media",
         "pulseaudio",
-        "sway/window"
+        "custom/wheel-top",
+        "custom/wheel-bottom",
+        "custom/tablet-profile"
+        //"sway/window"
         // "clock"
     ],
     "modules-center": [
@@ -62,6 +65,33 @@
         "custom/power"
     ],
     // Modules configuration
+    "custom/wheel-top": {
+        "exec": "cat /tmp/waybar_wheel_top.json 2>/dev/null || echo '{\"text\":\"\"}'",
+        "on-click": "[ -p /tmp/tablet_binder_cmd ] && echo 'cycle_top' > /tmp/tablet_binder_cmd",
+        "on-click-right": "[ -p /tmp/tablet_binder_cmd ] && echo 'cycle_top_prev' > /tmp/tablet_binder_cmd",
+        "return-type": "json",
+        "hide-empty-text": true,
+        "signal": 8,
+        "interval": "once"
+    },
+
+    "custom/wheel-bottom": {
+        "exec": "cat /tmp/waybar_wheel_bottom.json 2>/dev/null || echo '{\"text\":\"\"}'",
+        "on-click": "[ -p /tmp/tablet_binder_cmd ] && echo 'cycle_bottom' > /tmp/tablet_binder_cmd",
+        "on-click-right": "[ -p /tmp/tablet_binder_cmd ] && echo 'cycle_bottom_prev' > /tmp/tablet_binder_cmd",
+        "return-type": "json",
+        "hide-empty-text": true,
+        "signal": 9,
+        "interval": "once"
+    },
+    "custom/tablet-profile": {
+        "exec": "cat /tmp/waybar_tablet_profile.json 2>/dev/null || echo '{\"text\":\"\"}'",
+        "return-type": "json",
+        "signal": 10,
+        "interval": "once",
+        "on-click": "echo 'cycle_profile' > /tmp/tablet_binder_cmd",
+        "on-click-right": "echo 'cycle_profile_prev' > /tmp/tablet_binder_cmd"
+    },
     "sway/workspaces": {
         "icon-size": 16,
         "disable-scroll": true,
