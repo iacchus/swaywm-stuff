@@ -12,7 +12,7 @@ def _close_tooltips(screens: list[str]) -> None:
     with _lock:
         _is_open = False
         for screen in screens:
-            subprocess.Popen(
+            subprocess.run(
                 ["eww", "close", f"left_{screen}"],
                 stdout=subprocess.DEVNULL,
                 stderr=subprocess.DEVNULL,
@@ -39,14 +39,14 @@ def show_tooltip2(
         if _close_timer is not None:
             _close_timer.cancel()
 
-        # 1. Atualiza o texto (nunca pisca a janela)
+        # 1. Atualiza o texto
         subprocess.run(
             ["eww", "update", f"tooltip_left_items={payload}"],
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
         )
 
-        # 2. Só chama 'eww open' se a janela estiver fechada!
+        # 2. Abre apenas se ainda não estiver na tela
         if not _is_open:
             _is_open = True
             for screen in screens:
@@ -60,6 +60,7 @@ def show_tooltip2(
                     stderr=subprocess.DEVNULL,
                 )
 
-        # 3. Reinicia a contagem de 2s para fechar
+        # 3. Passa a lista 'screens' para fechar os IDs exatos (left_0, left_1...)
         _close_timer = threading.Timer(duration, _close_tooltips, args=[screens])
+        _close_timer.daemon = True
         _close_timer.start()
