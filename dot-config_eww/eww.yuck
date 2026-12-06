@@ -23,9 +23,11 @@
 (defwindow tooltip_left
   :geometry (geometry :x "6px"
                       :y "11px"
-                      :width "36px"
+                      ; :width "36px"
+                      :width "28px"
                       :height "600px"
-                      :anchor "center left")
+                      ; :anchor "center left")
+                      :anchor "top left")
   :stacking "overlay"
   :focusable false
   (box :class "tooltip_left-box"
