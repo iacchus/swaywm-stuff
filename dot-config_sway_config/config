@@ -248,60 +248,22 @@ assign [class="krita"] workspace 9
     bindsym F2 exec $webbrowser
     bindsym F3 exec $noteedditor
     bindsym F4 exec $filemanager
-    # bindsym F5 border toggle
     bindsym F5 exec killall -SIGUSR1 waybar
-    # bindsym F6 exec $clipboardmanager
-    # bindsym F6 exec copyq toggle
     bindsym F6 exec --no-startup-id ~/.config/sway/waydroid-full-ui-toggle.sh
-    # bindsym F10 exec swaymsg '[app_id=".*"]' focus
-    # bindsym F10 [all] focus next
-    # bindsym F10 for_window [app_id=".*"] focus
-    # bindsym F10 for_window [all] focus
-    # bindsym F7 exec "gammastep -O 2750"
-    # bindsym F7 exec --no-startup-id ~/.config/sway/gammastep-toggle.sh
-    # bindsym F7 exec pgrep -x gammastep && pkill -x gammastep || gammastep -O 2750 &
     bindsym F7 exec pgrep -x gammastep && pkill -x gammastep || gammastep -O 2400
     bindsym F8 exec swaync-client -t
-    # bindsym F7 exec "/home/iacchus/git-stuff/swaywm-stuff/program-toggle.py gammastep -O 2750"
     bindsym F9 exec "/home/iacchus/git-stuff/swaywm-stuff/focus-prev-next-window.py prev"
     bindsym F10 exec "/home/iacchus/git-stuff/swaywm-stuff/focus-prev-next-window.py next"
-    # bindsym F8 exec ""
-    # bindsym F8 reload
-    # bindsym F9 exec "/home/iacchus/git-stuff/swaywm-stuff/swaywm-focus-prev-next-window.py prev"
-    # bindsym F10 exec "/home/iacchus/git-stuff/swaywm-stuff/swaywm-focus-prev-next-window.py next"
-    # bindsym F11 exec "/home/iacchus/git-stuff/swaywm-stuff/focus-prev-next-workspace-neew.py prev"
-    # bindsym F12 exec "/home/iacchus/git-stuff/swaywm-stuff/focus-prev-next-workspace-neew.py next"
 
     # Envia a caneta para a tela do notebook (modo mesa sem tela)
-    bindsym F11 exec swaymsg 'input "0:0:OpenTabletDriver_Virtual_Artist_Tablet" map_to_output eDP-1'
+    bindsym F11 exec swaymsg 'input "0:0:OpenTabletDriver_Virtual_Artist_Tablet" map_to_output eDP-1', focus output eDP-1
     # Devolve a caneta para a tela da Kamvas 13 (modo pen display)
-    bindsym F12 exec swaymsg 'input "0:0:OpenTabletDriver_Virtual_Artist_Tablet" map_to_output "HAT Kamvas 13 0xF000000E"'
+    bindsym F12 exec swaymsg 'input "0:0:OpenTabletDriver_Virtual_Artist_Tablet" map_to_output "HAT Kamvas 13 0xF000000E"', focus output "HAT Kamvas 13 0xF000000E"
 
-    # bindsym F11 workspace next
-    # bindsym F12 workspace prev
-    # bindsym F11 move container to workspace prev, workspace prev
-    # bindsym F12 move container to workspace next, workspace next
-    # bindsym F11 exec "/home/iacchus/git-stuff/swaywm-stuff/move-window-prev-next-workspace.py prev"
-    # bindsym F12 exec "/home/iacchus/git-stuff/swaywm-stuff/move-window-prev-next-workspace.py next"
-    # bindsym Home exec "/home/iacchus/git-stuff/swaywm-stuff/focus-prev-next-window.py prev"
-    # bindsym End exec "/home/iacchus/git-stuff/swaywm-stuff/focus-prev-next-window.py next"
-    # bindsym Prior exec "/home/iacchus/git-stuff/swaywm-stuff/focus-prev-next-workspace.py prev"
-    # bindsym Next  exec "/home/iacchus/git-stuff/swaywm-stuff/focus-prev-next-workspace.py next"
-    bindsym Home exec /home/iacchus/.venv/bin/swaywmctl focus-window --direction prev
-    bindsym End exec /home/iacchus/.venv/bin/swaywmctl focus-window --direction next
+    bindsym Home exec /home/iacchus/.venv/bin/swaywmctl focus-output --direction prev
+    bindsym End exec /home/iacchus/.venv/bin/swaywmctl focus-output --direction next
     bindsym Prior exec /home/iacchus/.venv/bin/swaywmctl focus-workspace --direction prev
     bindsym Next  exec /home/iacchus/.venv/bin/swaywmctl focus-workspace --direction next
-
-    # bindsym $mod+Left exec "/home/iacchus/git-stuff/swaywm-stuff/move-window-prev-next-workspace.py prev"
-    # bindsym $mod+Right exec "/home/iacchus/git-stuff/swaywm-stuff/move-window-prev-next-workspace.py next"
-
-    # bindsym $mod+Return exec  "/home/iacchus/git-stuff/swaywm-stuff/focus-next-empty-workspace.py"
-    # bindsym $mod+Home exec "/home/iacchus/git-stuff/swaywm-stuff/move-window-next-empty-workspace-focus.py"
-    # bindsym $mod+End exec "/home/iacchus/git-stuff/swaywm-stuff/move-window-next-empty-workspace-no-focus.py"
-    # bindsym $mod+Prior exec "/home/iacchus/git-stuff/swaywm-stuff/move-window-prev-next-workspace.py prev"
-    # bindsym $mod+Next exec "/home/iacchus/git-stuff/swaywm-stuff/move-window-prev-next-workspace.py next"
-    # bindsym Control+Prior exec "/home/iacchus/git-stuff/swaywm-stuff/move-window-next-empty-workspace-no-focus.py"
-    # bindsym Control+Next exec "/home/iacchus/git-stuff/swaywm-stuff/move-window-next-empty-workspace-focus.py"
 
     bindsym $mod+Return exec /home/iacchus/.venv/bin/swaywmctl focus-empty-workspace
     bindsym $mod+Home exec /home/iacchus/.venv/bin/swaywmctl move-window-to-workspace --direction empty --focus
