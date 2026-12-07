@@ -609,12 +609,14 @@ exec --no-startup-id kdeconnect-indicator
 
 exec --no-startup-id ksnip
 
-exec --no-startup-id ~/git-stuff/swaywmctl/alt/daemon-events.py
+# exec --no-startup-id ~/git-stuff/swaywmctl/alt/daemon-events.py
 exec_always --no-startup-id /home/iacchus/scripts/sway_tablet_autoswitch.sh
 
 # exec_always --no-startup-id ~/.cargo/bin/swtchrd
 exec --no-startup-id ~/.cargo/bin/swtchrd
 
+exec systemctl --user import-environment SWAYSOCK WAYLAND_DISPLAY DISPLAY
+exec systemctl --user restart sway-window-tooltip.service
 
 # interception tools
 # exec_always xcape -t 150 'Control_L=Control_L|Alt_L|z'

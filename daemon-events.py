@@ -48,8 +48,8 @@ def get_app_icon(focused) -> str:
 
 
 def _trigger_tooltip(icon: str, title: str, screens: list[str]):
-    show_tooltip2(title=title, icon=icon, screens=screens, duration=2.0)
-    #  show_tooltip2(title=title, icon=icon, screens=screens, duration="2s")
+    #  show_tooltip2(title=title, icon=icon, screens=screens, duration=2.0)
+    show_tooltip2(title=title, icon=icon, screens=screens, duration="2s")
 
 
 def on_window_event(sway, e):
