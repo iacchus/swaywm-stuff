@@ -3,7 +3,7 @@
 import os
 import threading
 import i3ipc
-from functions import show_tooltip2
+from functions import hide_tooltip2, show_tooltip2
 
 SWAYSOCK = os.environ["SWAYSOCK"]
 sway = i3ipc.Connection(socket_path=SWAYSOCK)
@@ -18,8 +18,6 @@ APP_ICONS = {
     "foot": "",
     "alacritty": "",
     "wezterm": "",
-    "code": "  ",
-    "code-oss": "  ",
     "nvim": "",
     "thunar": "",
     "nemo": "",
@@ -29,8 +27,6 @@ APP_ICONS = {
     "telegram": "",
     "spotify": "",
     "mpv": "",
-    "vlc": "  ",
-    "obsidian": "  ",
     "zathura": "",
 }
 
@@ -47,44 +43,86 @@ def get_app_icon(focused) -> str:
     return ""
 
 
-def _trigger_tooltip(icon: str, title: str, screens: list[str]):
-    #  show_tooltip2(title=title, icon=icon, screens=screens, duration=2.0)
-    if title:
-        show_tooltip2(title=title, icon=icon, screens=screens, duration="2s")
+def _get_active_screens(conn) -> list[str]:
+    outputs = [o for o in conn.get_outputs() if o.active]
+    return [str(i) for i in range(len(outputs))]
 
 
-def on_window_event(sway, e):
-    global last_state, debounce_timer
+def _extract_focused_state(conn) -> tuple:
+    """Return ('window', id, icon, title) when a window is focused, or ('empty',) otherwise."""
+    focused = conn.get_tree().find_focused()
+    if not focused or focused.type not in ("con", "floating_con") or focused.nodes:
+        return ("empty",)
 
-    # Ignora eventos de janelas que não estão focadas no momento
-    if not e.container or not e.container.focused:
-        return
-
-    name = e.container.name
+    raw_name = focused.name or ""
+    name = " ".join(raw_name.split())
     if not name:
-        return
+        name = (focused.app_id or focused.window_class or "").strip()
+    if not name:
+        return ("empty",)
 
     title = name if len(name) <= 50 else name[:47] + "..."
-    icon = get_app_icon(e.container)
+    icon = get_app_icon(focused)
+    return ("window", focused.id, icon, title)
 
-    current_state = (e.container.id, icon, title)
-    if current_state == last_state:
+
+def _apply_state(state: tuple, screens: list[str], open_windows: bool = True) -> None:
+    if state[0] == "window":
+        _, _, icon, title = state
+        show_tooltip2(
+            title=title,
+            icon=icon,
+            screens=screens,
+            duration=2.0,
+            open_windows=open_windows,
+        )
+    else:
+        hide_tooltip2()
+
+
+def _schedule_sync(conn) -> None:
+    global last_state, debounce_timer
+
+    state = _extract_focused_state(conn)
+    if state == last_state:
         return
-    last_state = current_state
+    last_state = state
 
-    outputs = [o for o in sway.get_outputs() if o.active]
-    screens = [str(i) for i in range(len(outputs))]
+    screens = _get_active_screens(conn) if state[0] == "window" else []
 
     with lock:
         if debounce_timer is not None:
             debounce_timer.cancel()
         debounce_timer = threading.Timer(
-            0.15, _trigger_tooltip, args=[icon, title, screens]
+            0.15, _apply_state, args=[state, screens, True]
         )
         debounce_timer.daemon = True
         debounce_timer.start()
 
 
-sway.on(i3ipc.Event.WINDOW_FOCUS, on_window_event)
-sway.on(i3ipc.Event.WINDOW_TITLE, on_window_event)
+def on_window_title(conn, e):
+    if not e.container or not e.container.focused:
+        return
+    _schedule_sync(conn)
+
+
+def on_focus_change(conn, e):
+    _schedule_sync(conn)
+
+
+def sync_initial_state(conn) -> None:
+    global last_state
+    state = _extract_focused_state(conn)
+    last_state = state
+    screens = _get_active_screens(conn) if state[0] == "window" else []
+    _apply_state(state, screens, open_windows=False)
+
+
+sync_initial_state(sway)
+
+sway.on(i3ipc.Event.WINDOW_FOCUS, on_focus_change)
+sway.on(i3ipc.Event.WINDOW_TITLE, on_window_title)
+sway.on(i3ipc.Event.WINDOW_CLOSE, on_focus_change)
+sway.on(i3ipc.Event.WINDOW_MOVE, on_focus_change)
+sway.on(i3ipc.Event.WORKSPACE_FOCUS, on_focus_change)
 sway.main()
