@@ -4,6 +4,7 @@ window {
     font-family: NotoSans, "NotoSans Nerd Font",  "Symbols Nerd Font", "Font Awesome 7 Free",
       FontAwesome, sans-serif;
     font-size: 14px;
+    /* height: 30px; */
 }
 
 #custom-wheel-top,
@@ -14,6 +15,7 @@ window {
     border-radius: 2px;
     /* font-weight: bold; */
     color: rgba(255, 255, 255, 0.9);
+    text-shadow: 1px 1px 0px rgba(0, 0, 0, 0.9);
 }
 
 #custom-wheel-top.brush,
@@ -58,6 +60,7 @@ window {
     background-color: #282a36;
     /* color: #f8f8f2; */
     color: rgba(255, 255, 255, 0.9);
+    text-shadow: 1px 1px 0px rgba(0, 0, 0, 0.9);
     /* border: 1px solid #44475a; */
     transition: all 0.2s ease;
 }
@@ -199,6 +202,7 @@ button {
     border: none;
     /* border-radius: 0; */
     border-radius: 2px;
+    background: transparent;
 }
 
 /* button:first-of-type { */
@@ -210,6 +214,9 @@ button {
 button:hover {
     background: inherit;
     box-shadow: inset 0 -1px #ffffff;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    border-bottom: 0;
 }
 
 /* you can set a style on hover for any module like this */
@@ -236,6 +243,7 @@ button:hover {
     background: rgba(0, 0, 0, 0.6);
     /* box-shadow: inset 0 -3px #ffffff; */
     box-shadow: inset 0 -1px #ffffff;
+    border-bottom: 0;
     text-shadow: 1px 1px 0px rgba(0, 0, 0, 0.9);
     border-bottom-left-radius: 0;
     border-bottom-right-radius: 0;
@@ -343,18 +351,21 @@ window#waybar #window {
 
 #clock {
     /* background-color: #64727D; */
-    background-color: rgba(100, 114, 125, 0.6);
+    /* background-color: rgba(100, 114, 125, 0.6); */
 }
 
 #battery {
-    background-color: #ffffff;
-    color: #000000;
+    /* background-color: #ffffff; */
+    /* color: #000000; */
 }
 
 #battery.charging, #battery.plugged {
     color: #ffffff;
     /* background-color: #26A65B; */
-    background-color: rgba(38, 166, 91, 0.6);
+    /* background-color: rgba(38, 166, 91, 0.6); */
+    box-shadow: inset 0 -1px #ffffff;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
 }
 
 @keyframes blink {
@@ -426,11 +437,11 @@ label:focus {
 
 #pulseaudio {
     /* background-color: #f1c40f; */
-    background-color: rgba(241, 196, 15, 0.6);
+    /* background-color: rgba(241, 196, 15, 0.6); */
     margin-left: 2px;
 
     /* color: #000000; */
-    color: #ffffff;
+    /* color: #ffffff; */
 }
 
 #pulseaudio.muted {
@@ -454,13 +465,14 @@ label:focus {
   margin: 0 1px;
   /* background-color: rgba(0, 0, 0, 0.3); */
   color: #1793D1;
-  text-shadow: 1px 1px 0px rgba(0, 0, 0, 1);
+  text-shadow: 1px 1px 0px rgba(0, 0, 0, 0.9);
   border-radius: 2px;
 }
 
 #custom-power {
   background-color: rgba(0, 0, 0, 0.4);
-  text-shadow: 1px 1px 0px rgba(0, 0, 0, 1);
+  text-shadow: 1px 1px 0px rgba(0, 0, 0, 0.9);
+  padding: 0 4px;
 }
 
 #custom-media {
@@ -487,7 +499,7 @@ label:focus {
 
 #tray {
     /* background-color: #2980b9; */
-    background-color: rgba(41, 128, 185, 0.6);
+    /* background-color: rgba(41, 128, 185, 0.6); */
 }
 
 #tray > .passive {
@@ -502,7 +514,10 @@ label:focus {
 #idle_inhibitor {
     /* background-color: rgba(45, 52, 54, 0.6); */
     /* background-color: rgba(224, 224, 224, 0.9); */
-    background-color: rgba(102, 102, 102, 0.6);
+    /* background-color: rgba(102, 102, 102, 0.6); */
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  /* box-shadow: inset 1px 1px rgba(0, 0, 0, 0.8); */
+  box-shadow: 1px 1px 1px rgba(0, 0, 0, 0.8);
 }
 
 #idle_inhibitor.activated {
@@ -590,15 +605,23 @@ label:focus {
     background-color: #0069d4;
 }
 
-#taskbar button {
+#taskbar.empty {
+    padding: 16px 0;
+}
+#taskbar button, #taskbar button.minimized {
   color: #ffffff;
   text-shadow: 1px 1px 0px rgba(0, 0, 0, 0.9);
+  background: transparent;
+  /* background: rgba(0, 0, 0, 0.2); */
 }
 #taskbar button.active {
   color: #ffffff;
   text-shadow: 1px 1px 0px rgba(0, 0, 0, 0.9);
   /* background-color: #333366; */
-  background-color: #333333;
+  /* background-color: #333333; */
+  background: rgba(0, 0, 0, 0.6);
   box-shadow: inset 0 -1px #ffffff;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
   font-weight: bold;
 }

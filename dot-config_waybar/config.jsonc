@@ -145,7 +145,8 @@
       "format": "{icon} {title}",
       "on-click": "activate",
       // "on-click-right": "minimize",
-      "icon-size": 16
+      "icon-size": 16,
+      // "homogeneous": true,
     },
     "sway/window": {
         // "rotate": 90,
@@ -202,8 +203,9 @@
         // "icon-size": 21,
         // "spacing": 10
         // "spacing": 0
-        "icon-size": 16,
-        "spacing": 3,
+        // "icon-size": 16,
+        "icon-size": 18,
+        "spacing": 4,
         "show-passive-items": true
     },
     "clock": {

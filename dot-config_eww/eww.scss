@@ -6,7 +6,7 @@ window {
   background-color: rgba(30, 30, 46, 0.9);
   color: rgba(255, 255, 255, 0.9);
   border: none;
-  border-radius: 6px;
+  border-radius: 3px;
   padding: 6px 14px;
   font-size: 14px;
   text-shadow: 1px 1px 0px #000000;
@@ -16,7 +16,7 @@ window {
   background-color: rgba(30, 30, 46, 0.9);
   color: rgba(255, 255, 255, 0.9);
   border: none;
-  border-radius: 6px;
+  border-radius: 3px;
   padding: 14px 6px;
   font-size: 14px;
   text-shadow: -1px 1px 0px #000000;
@@ -26,7 +26,7 @@ window {
   background-color: rgba(30, 30, 46, 0.9);
   color: rgba(255, 255, 255, 0.9);
   border: none;
-  border-radius: 6px;
+  border-radius: 3px;
   padding: 6px 14px;
   font-size: 14px;
   text-shadow: 1px 1px 0px #000000;
@@ -40,19 +40,21 @@ window {
 
 .ws-item {
   padding: 2px 8px;
-  border-radius: 6px; // Cantos arredondados
+  border-radius: 3px; // Cantos arredondados
 }
 
 .selected {
   background-color: rgba(255, 255, 255, 0.8); // #ffffffcc
   color: #333333;
   font-weight: 900;
+  text-shadow: none;
 }
 
 .output_active {
   background-color: rgba(204, 255, 204, 0.8); // #ccffcccc
   color: #333333;
   font-weight: 900;
+  text-shadow: none;
 }
 
 .output {
@@ -74,7 +76,7 @@ window {
 .tt-item {
   // padding: 2px 8px;
   padding: 2px 2px;
-  border-radius: 6px;
+  border-radius: 3px;
 }
 
 // .tt-item-left {
