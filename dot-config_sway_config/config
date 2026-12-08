@@ -347,7 +347,8 @@ assign [class="krita"] workspace 101
     # bindsym --no-repeat $mod+v exec wl-paste --no-newline | wtype -
 
     # bindsym --no-repeat --release $mod+v exec wtype -M shift -k Insert -m shift
-    bindsym --no-repeat $mod+v exec wtype -M shift -k Insert -m shift
+    bindsym --no-repeat $mod+v exec /home/iacchus/.config/sway/toggle-wvkbd
+
     bindsym --no-repeat --release Alt_L exec wtype -M shift -k Insert -m shift
     # bindsym --release --no-repeat Shift_R exec wl-paste --no-newline | wtype -
     # bindsym --release --no-repeat ISO_Level3_Shift exec wl-paste --no-newline | wtype -
@@ -663,7 +664,16 @@ exec --no-startup-id systemctl --user restart sway-window-tooltip.service
 
 # exec --no-startup-id sh -c 'wvkbd-mobintl -l complete,full,special,emoji --landscape-layers complete,full,special,emoji -L 280 & sleep 0.2 && pkill -USR1 -x wvkbd-mobintl && touch /tmp/wvkbd.hidden'
 
-exec --no-startup-id wvkbd-mobintl --hidden -l complete,full,special,emoji --landscape-layers complete,full,special,emoji -L 280
+# exec --no-startup-id wvkbd-mobintl -l complete,full,special,emoji \
+#                                    --landscape-layers complete,full,special,emoji \
+#                                    -L 280 \
+#                                    --dock right \
+#                                    --width 810 \
+#                                    -R 3 \
+#                                    --corner-radius 3 \
+#                                    --no-popup \
+#                                    --fn "NotoSans Mono 11"
+
 
 # interception tools
 # exec_always xcape -t 150 'Control_L=Control_L|Alt_L|z'
