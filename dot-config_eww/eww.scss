@@ -54,6 +54,7 @@ window {
   background-color: rgba(204, 255, 204, 0.8); // #ccffcccc
   color: #333333;
   font-weight: 900;
+  // font-weight: bold;
   text-shadow: none;
 }
 
@@ -68,7 +69,8 @@ window {
 }
 
 .separator {
-  color: #666666;
+  color: #999999;
+  text-shadow: -1px 0px 0 #000000;
   font-weight: 300;
   padding: 2px 2px;
 }
