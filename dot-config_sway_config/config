@@ -220,10 +220,19 @@ input "9580:8200:HUION_Huion_Tablet_GS1333" events disabled
 input "0:0:OpenTabletDriver_Virtual_Artist_Tablet" map_to_output "HAT Kamvas 13 0xF000000E"
 input "0:0:OpenTabletDriver_Virtual_Tablet" map_to_output "HAT Kamvas 13 0xF000000E"
 
-# Fixa um workspace dedicado na Kamvas e envia o Krita direto para ele
-workspace 9 output "HAT Kamvas 13 0xF000000E"
-assign [class="org.kde.krita"] workspace 9
-assign [class="krita"] workspace 9
+# Fixa workspaces dedicados na Kamvas (101-110) e envia o Krita direto para o 101
+workspace 101 output "HAT Kamvas 13 0xF000000E"
+workspace 102 output "HAT Kamvas 13 0xF000000E"
+workspace 103 output "HAT Kamvas 13 0xF000000E"
+workspace 104 output "HAT Kamvas 13 0xF000000E"
+workspace 105 output "HAT Kamvas 13 0xF000000E"
+workspace 106 output "HAT Kamvas 13 0xF000000E"
+workspace 107 output "HAT Kamvas 13 0xF000000E"
+workspace 108 output "HAT Kamvas 13 0xF000000E"
+workspace 109 output "HAT Kamvas 13 0xF000000E"
+workspace 110 output "HAT Kamvas 13 0xF000000E"
+assign [class="org.kde.krita"] workspace 101
+assign [class="krita"] workspace 101
 
 # input "type:pointing_stick" {
 #     # Ajuste a velocidade (padrão atual está em 1.0, o que pode ser muito rápido)
@@ -244,7 +253,7 @@ assign [class="krita"] workspace 9
 #
     #F-keys
     bindsym F1 exec $term
-    bindsym Control+F1 exec foot
+    bindsym Control+F1 exec contour
     bindsym F2 exec $webbrowser
     bindsym F3 exec $noteedditor
     bindsym F4 exec $filemanager
@@ -270,8 +279,8 @@ assign [class="krita"] workspace 9
     bindsym $mod+End exec /home/iacchus/.venv/bin/swaywmctl move-window-to-workspace --direction empty --no-focus
     bindsym $mod+Prior exec /home/iacchus/.venv/bin/swaywmctl move-window-to-workspace --direction prev --focus
     bindsym $mod+Next exec /home/iacchus/.venv/bin/swaywmctl move-window-to-workspace --direction next --focus
-    bindsym Control+Prior exec /home/iacchus/.venv/bin/swaywmctl move-window-to-output --no-focus
-    bindsym Control+Next exec /home/iacchus/.venv/bin/swaywmctl move-window-to-output --focus
+    bindsym Control+Prior exec /home/iacchus/.venv/bin/swaywmctl move-window-to-output --direction next --no-focus
+    bindsym Control+Next exec /home/iacchus/.venv/bin/swaywmctl move-window-to-output --direction next --focus
 
     bindsym Control+Print exec "/home/iacchus/git-stuff/swaywm-stuff/sway-screenshot -m region", "/usr/bin/notify-send 'region screenshot' 'screenshot taken'";
     bindsym Print exec "/home/iacchus/git-stuff/swaywm-stuff/sway-screenshot -m output", "/usr/bin/notify-send 'whole screen screenshot' 'screenshot taken'";
@@ -322,7 +331,13 @@ assign [class="krita"] workspace 9
     bindsym $mod+a exec $launcher
     # bindsym $mod+s exec /home/iacchus/.venv/bin/swaystroke listen
     bindsym $mod+s sticky toggle
-    bindsym $mod+d exec /home/iacchus/.venv/bin/swaystroke trigger
+    # bindsym $mod+d exec /home/iacchus/.venv/bin/swaystroke trigger
+    bindsym $mod+d exec eww open tooltip_top --toggle --id top_eDP-1 --screen 0, \
+                   exec eww open tooltip_bottom --toggle --id bottom_eDP-1 --screen 0, \
+                   exec eww open tooltip_left --toggle --id left_eDP-1 --screen 0, \
+                   exec eww open tooltip_top --toggle --id top_DP-1 --screen 1, \
+                   exec eww open tooltip_bottom --toggle --id bottom_DP-1 --screen 1, \
+                   exec eww open tooltip_left --toggle --id left_DP-1 --screen 1
     bindsym $mod+z exec $clipboardmanager
     # bindsym $mod+b exec killall -SIGUSR1 waybar
     bindsym $mod+b exec kruler
@@ -330,7 +345,9 @@ assign [class="krita"] workspace 9
     bindsym $mod+x kill
     # bindsym --no-repeat $mod+v exec wl-paste --no-newline | wtype -
 
-    bindsym --no-repeat --release $mod+v exec wtype -M shift -k Insert -m shift
+    # bindsym --no-repeat --release $mod+v exec wtype -M shift -k Insert -m shift
+    bindsym --no-repeat $mod+v exec wtype -M shift -k Insert -m shift
+    bindsym --no-repeat --release Alt_L exec wtype -M shift -k Insert -m shift
     # bindsym --release --no-repeat Shift_R exec wl-paste --no-newline | wtype -
     # bindsym --release --no-repeat ISO_Level3_Shift exec wl-paste --no-newline | wtype -
 
@@ -440,27 +457,49 @@ bindsym --whole-window button8 exec /home/iacchus/.venv/bin/swaystroke trigger
 # Workspaces:
 #
     # Switch to workspace
-    bindsym $mod+1 workspace number 1
-    bindsym $mod+2 workspace number 2
-    bindsym $mod+3 workspace number 3
-    bindsym $mod+4 workspace number 4
-    bindsym $mod+5 workspace number 5
-    bindsym $mod+6 workspace number 6
-    bindsym $mod+7 workspace number 7
-    bindsym $mod+8 workspace number 8
-    bindsym $mod+9 workspace number 9
-    bindsym $mod+0 workspace number 10
+    bindsym $mod+1 exec /home/iacchus/.venv/bin/swaywmctl focus-workspace --number 1
+    bindsym $mod+2 exec /home/iacchus/.venv/bin/swaywmctl focus-workspace --number 2
+    bindsym $mod+3 exec /home/iacchus/.venv/bin/swaywmctl focus-workspace --number 3
+    bindsym $mod+4 exec /home/iacchus/.venv/bin/swaywmctl focus-workspace --number 4
+    bindsym $mod+5 exec /home/iacchus/.venv/bin/swaywmctl focus-workspace --number 5
+    bindsym $mod+6 exec /home/iacchus/.venv/bin/swaywmctl focus-workspace --number 6
+    bindsym $mod+7 exec /home/iacchus/.venv/bin/swaywmctl focus-workspace --number 7
+    bindsym $mod+8 exec /home/iacchus/.venv/bin/swaywmctl focus-workspace --number 8
+    bindsym $mod+9 exec /home/iacchus/.venv/bin/swaywmctl focus-workspace --number 9
+    bindsym $mod+0 exec /home/iacchus/.venv/bin/swaywmctl focus-workspace --number 10
     # Move focused container to workspace
-    bindsym $mod+Shift+1 move container to workspace number 1, workspace number 1
-    bindsym $mod+Shift+2 move container to workspace number 2, workspace number 2
-    bindsym $mod+Shift+3 move container to workspace number 3, workspace number 3
-    bindsym $mod+Shift+4 move container to workspace number 4, workspace number 4
-    bindsym $mod+Shift+5 move container to workspace number 5, workspace number 5
-    bindsym $mod+Shift+6 move container to workspace number 6, workspace number 6
-    bindsym $mod+Shift+7 move container to workspace number 7, workspace number 7
-    bindsym $mod+Shift+8 move container to workspace number 8, workspace number 8
-    bindsym $mod+Shift+9 move container to workspace number 9, workspace number 9
-    bindsym $mod+Shift+0 move container to workspace number 10, workspace number 10
+    bindsym $mod+Shift+1 exec /home/iacchus/.venv/bin/swaywmctl move-window-to-workspace --number 1 --focus
+    bindsym $mod+Shift+2 exec /home/iacchus/.venv/bin/swaywmctl move-window-to-workspace --number 2 --focus
+    bindsym $mod+Shift+3 exec /home/iacchus/.venv/bin/swaywmctl move-window-to-workspace --number 3 --focus
+    bindsym $mod+Shift+4 exec /home/iacchus/.venv/bin/swaywmctl move-window-to-workspace --number 4 --focus
+    bindsym $mod+Shift+5 exec /home/iacchus/.venv/bin/swaywmctl move-window-to-workspace --number 5 --focus
+    bindsym $mod+Shift+6 exec /home/iacchus/.venv/bin/swaywmctl move-window-to-workspace --number 6 --focus
+    bindsym $mod+Shift+7 exec /home/iacchus/.venv/bin/swaywmctl move-window-to-workspace --number 7 --focus
+    bindsym $mod+Shift+8 exec /home/iacchus/.venv/bin/swaywmctl move-window-to-workspace --number 8 --focus
+    bindsym $mod+Shift+9 exec /home/iacchus/.venv/bin/swaywmctl move-window-to-workspace --number 9 --focus
+    bindsym $mod+Shift+0 exec /home/iacchus/.venv/bin/swaywmctl move-window-to-workspace --number 10 --focus
+    # Switch to workspace on second monitor (DP-1: 101-110)
+    bindsym $mod+F1 exec /home/iacchus/.venv/bin/swaywmctl focus-workspace --number 101
+    bindsym $mod+F2 exec /home/iacchus/.venv/bin/swaywmctl focus-workspace --number 102
+    bindsym $mod+F3 exec /home/iacchus/.venv/bin/swaywmctl focus-workspace --number 103
+    bindsym $mod+F4 exec /home/iacchus/.venv/bin/swaywmctl focus-workspace --number 104
+    bindsym $mod+F5 exec /home/iacchus/.venv/bin/swaywmctl focus-workspace --number 105
+    bindsym $mod+F6 exec /home/iacchus/.venv/bin/swaywmctl focus-workspace --number 106
+    bindsym $mod+F7 exec /home/iacchus/.venv/bin/swaywmctl focus-workspace --number 107
+    bindsym $mod+F8 exec /home/iacchus/.venv/bin/swaywmctl focus-workspace --number 108
+    bindsym $mod+F9 exec /home/iacchus/.venv/bin/swaywmctl focus-workspace --number 109
+    bindsym $mod+F10 exec /home/iacchus/.venv/bin/swaywmctl focus-workspace --number 110
+    # Move focused container to workspace on second monitor (DP-1: 101-110)
+    bindsym $mod+Shift+F1 exec /home/iacchus/.venv/bin/swaywmctl move-window-to-workspace --number 101 --focus
+    bindsym $mod+Shift+F2 exec /home/iacchus/.venv/bin/swaywmctl move-window-to-workspace --number 102 --focus
+    bindsym $mod+Shift+F3 exec /home/iacchus/.venv/bin/swaywmctl move-window-to-workspace --number 103 --focus
+    bindsym $mod+Shift+F4 exec /home/iacchus/.venv/bin/swaywmctl move-window-to-workspace --number 104 --focus
+    bindsym $mod+Shift+F5 exec /home/iacchus/.venv/bin/swaywmctl move-window-to-workspace --number 105 --focus
+    bindsym $mod+Shift+F6 exec /home/iacchus/.venv/bin/swaywmctl move-window-to-workspace --number 106 --focus
+    bindsym $mod+Shift+F7 exec /home/iacchus/.venv/bin/swaywmctl move-window-to-workspace --number 107 --focus
+    bindsym $mod+Shift+F8 exec /home/iacchus/.venv/bin/swaywmctl move-window-to-workspace --number 108 --focus
+    bindsym $mod+Shift+F9 exec /home/iacchus/.venv/bin/swaywmctl move-window-to-workspace --number 109 --focus
+    bindsym $mod+Shift+F10 exec /home/iacchus/.venv/bin/swaywmctl move-window-to-workspace --number 110 --focus
     # Note: workspaces can have any name you want, not just numbers.
     # We just use 1-10 as the default.
 #
@@ -529,14 +568,17 @@ bindsym $mod+Shift+r mode "resize"
 for_window [app_id="Alacritty"] floating enable, resize set width 1344px, resize set height 756px
 for_window [app_id="albert"] floating enable, shadows disable, reset
 for_window [app_id="org.gnome.gitlab.somas.Apostrophe"] floating enable, resize set width 1344px, resize set height 756px
+for_window [app_id="org.contourterminal.Contour"] floating enable, resize set width 1344px, resize set height 756px
 for_window [app_id="com.github.hluk.copyq"] floating enable
 for_window [app_id="com.tomjwatson.Emote"] floating enable, resize set width 1344px, resize set height 756px
 for_window [title="Espanso Sync Tool"] floating enable
 for_window [app_id="foot"] floating enable, resize set width 1344px, resize set height 756px
+for_window [app_id="org.kde.ghostwriter"] floating enable, resize set width 1344px, resize set height 756px
 for_window [class="Gimp"] floating enable
 for_window [app_id="gucharmap"] floating enable, resize set width 1344px, resize set height 756px
 for_window [app_id="guvcview"] floating enable
 for_window [class="guvcview"] floating enable
+for_window [class="imv"] floating enable
 for_window [app_id="org.keepassxc.KeePassXC"] floating enable
 for_window [app_id="org.kde.kruler"] floating enable
 for_window [app_id="org.kde.neochat"] floating enable

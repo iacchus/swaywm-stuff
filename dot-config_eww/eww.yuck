@@ -25,7 +25,8 @@
 
 (defwindow tooltip_left
   :geometry (geometry :x "6px"
-                      :y "11px"
+                      ; :y "11px"
+                      :y "6px"
                       :width "36px"
                       :height "600px"
                       ; :anchor "center left")
