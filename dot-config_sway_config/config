@@ -338,6 +338,7 @@ assign [class="krita"] workspace 101
                    exec eww open tooltip_top --toggle --id top_DP-1 --screen 1, \
                    exec eww open tooltip_bottom --toggle --id bottom_DP-1 --screen 1, \
                    exec eww open tooltip_left --toggle --id left_DP-1 --screen 1
+    bindsym $mod+g exec /home/iacchus/.config/sway/toggle-wvkbd
     bindsym $mod+z exec $clipboardmanager
     # bindsym $mod+b exec killall -SIGUSR1 waybar
     bindsym $mod+b exec kruler
@@ -657,8 +658,12 @@ exec_always --no-startup-id /home/iacchus/scripts/sway_tablet_autoswitch.sh
 # exec_always --no-startup-id ~/.cargo/bin/swtchrd
 exec --no-startup-id ~/.cargo/bin/swtchrd
 
-exec systemctl --user import-environment SWAYSOCK WAYLAND_DISPLAY DISPLAY
-exec systemctl --user restart sway-window-tooltip.service
+exec --no-startup-id systemctl --user import-environment SWAYSOCK WAYLAND_DISPLAY DISPLAY
+exec --no-startup-id systemctl --user restart sway-window-tooltip.service
+
+# exec --no-startup-id sh -c 'wvkbd-mobintl -l complete,full,special,emoji --landscape-layers complete,full,special,emoji -L 280 & sleep 0.2 && pkill -USR1 -x wvkbd-mobintl && touch /tmp/wvkbd.hidden'
+
+exec --no-startup-id wvkbd-mobintl --hidden -l complete,full,special,emoji --landscape-layers complete,full,special,emoji -L 280
 
 # interception tools
 # exec_always xcape -t 150 'Control_L=Control_L|Alt_L|z'
