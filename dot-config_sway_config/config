@@ -149,6 +149,7 @@ exec swayidle -w \
 input type:keyboard {
   xkb_layout br,us
   xkb_options grp:rctrl_toggle;
+  # xkb_options compose:menu
 }
 
 # Huion
@@ -213,6 +214,7 @@ input type:tablet_tool {
 input "0:0:OpenTabletDriver_Virtual_Keyboard" {
     xkb_layout "us"
 }
+input "9580:110:Kamvas-Virtual-Macro-Keyboard" { xkb_layout "us" }
 
 input "9580:8200:HUION_Huion_Tablet_GS1333_Pen" events disabled
 input "9580:8200:HUION_Huion_Tablet_GS1333" events disabled
@@ -231,8 +233,8 @@ workspace 107 output "HAT Kamvas 13 0xF000000E"
 workspace 108 output "HAT Kamvas 13 0xF000000E"
 workspace 109 output "HAT Kamvas 13 0xF000000E"
 workspace 110 output "HAT Kamvas 13 0xF000000E"
-assign [class="org.kde.krita"] workspace 101
-assign [class="krita"] workspace 101
+# assign [class="org.kde.krita"] workspace 101
+# assign [class="krita"] workspace 101
 
 # input "type:pointing_stick" {
 #     # Ajuste a velocidade (padrão atual está em 1.0, o que pode ser muito rápido)
@@ -354,6 +356,7 @@ assign [class="krita"] workspace 101
     # bindsym --release --no-repeat ISO_Level3_Shift exec wl-paste --no-newline | wtype -
 
     bindsym --release --no-repeat ISO_Level3_Shift exec killall -SIGUSR1 waybar
+    bindsym --release --no-repeat Alt_R exec killall -SIGUSR1 waybar
     # /usr/include/linux/input-event-codes.h
     # some codes
     #  1   KEY ESC
@@ -374,6 +377,8 @@ assign [class="krita"] workspace 101
     bindsym --release Control_R [app_id="firefox-nightly" con_id=__focused__] exec ydotool key 29:1 56:1 44:1 44:0 56:0 29:0
     # bindsym --release ISO_Level3_Shift [app_id="firefox-nightly" con_id=__focused__] exec ydotool key 29:1 38:1 38:0 29:0
     bindsym --release Menu floating toggle
+    bindsym --release XF86MenuKB floating toggle
+    # bindsym Menu floating toggle
     # bindsym --release Super_L exec albert toggle
 
     bindsym ISO_Level3_Shift+Left [app_id="firefox-nightly" con_id=__focused__] exec ydotool key 1:1 1:0 29:1 15:1 15:0 29:0
