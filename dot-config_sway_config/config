@@ -157,6 +157,10 @@ input "1:1:OTD_Script_Pass-Through" {
     xkb_layout "us"
 }
 
+input "1:1:Kamvas-Virtual-Macro-Keyboard" {
+    xkb_layout "us"
+}
+
 input type:pointer {
   middle_emulation enabled
   accel_profile "flat" # disable mouse acceleration (enabled by default; to set it manually, use "adaptive" instead of "flat")
