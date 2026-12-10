@@ -106,3 +106,24 @@ window {
   // font-weight: 900;
   text-shadow: none;
 }
+
+
+.tooltip_right-box {
+  background-color: rgba(30, 30, 46, 0.9);
+  color: rgba(255, 255, 255, 0.9);
+  border: none;
+  border-radius: 3px;
+  padding: 10px 12px;
+  font-size: 13px;
+  text-shadow: 1px 1px 0px #000000;
+}
+
+.status-on {
+  color: #a6e3a1;
+  font-weight: bold;
+}
+
+.status-off {
+  color: #f38ba8;
+  font-weight: bold;
+}

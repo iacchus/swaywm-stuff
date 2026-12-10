@@ -67,3 +67,29 @@
       (for item in tooltip_bottom_items
         (label :class "ws-item ${item.class}"
                :text {item.text})))))
+
+
+
+(defvar mirror_tablet_on false)
+(defvar mirror_laptop_on false)
+
+(defwindow tooltip_right
+  :geometry (geometry :x "6px"
+                      :y "6px"
+                      :width "190px"
+                      :height "64px"
+                      :anchor "top right")
+  :stacking "overlay"
+  :focusable false
+  (box :class "tooltip_right-box"
+       :orientation "v"
+       :space-evenly false
+       :spacing 6
+    (box :space-evenly false :spacing 8
+      (label :class "label" :text "Kamvas Mirror:")
+      (label :class {mirror_tablet_on ? "status-on" : "status-off"}
+             :text {mirror_tablet_on ? "ON" : "OFF"}))
+    (box :space-evenly false :spacing 8
+      (label :class "label" :text "Laptop Mirror:")
+      (label :class {mirror_laptop_on ? "status-on" : "status-off"}
+             :text {mirror_laptop_on ? "ON" : "OFF"}))))

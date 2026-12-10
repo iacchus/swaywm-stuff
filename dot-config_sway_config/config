@@ -35,7 +35,7 @@ set $floating_height "756px"
 # window corner radius in px
 # corner_radius 10
 corner_radius 7
-
+smart_corner_radius enable
 # Window background blur
 # blur off
 blur on
@@ -106,7 +106,7 @@ client.background        $base00
 #output * bg /home/iacchus/Wallpapers/forest.jpg center
 # output * bg /home/iacchus/Wallpapers/forest_watermark.jpg center
 # output * bg /home/iacchus/Wallpapers/forest_watermark.jpg stretch
-output * bg /home/iacchus/Wallpapers/wallhaven-4yjk37.jpg center
+# output * bg /home/iacchus/Wallpapers/wallhaven-4yjk37.jpg center
 #
 # Example configuration:
 #
@@ -200,6 +200,7 @@ input type:touchpad {
 output eDP-1 {
     pos 0 0
     scale 1
+    bg /home/iacchus/WALLPAPERS/wallhaven-4yjk37.jpg center
 }
 
 # Configuração fixa da Huion Kamvas 13 (Gen 3)
@@ -208,6 +209,7 @@ output "HAT Kamvas 13 0xF000000E" {
     pos 1920 0
     scale 1
     max_render_time off
+    bg /home/iacchus/WALLPAPERS/wallhaven-j3ovwy.png center
 }
 
 # Mapeamento nativo de fallback para a caneta (caso use sem OpenTabletDriver)
@@ -263,17 +265,33 @@ workspace 110 output "HAT Kamvas 13 0xF000000E"
     bindsym F2 exec $webbrowser
     bindsym F3 exec $noteedditor
     bindsym F4 exec $filemanager
-    bindsym F5 exec killall -SIGUSR1 waybar
+    # bindsym F5 exec --no-startup-id waybar
+    # bindsym Control+F5 exec killall waybar, exec --no-startup-id waybar
+    bindsym F5 exec pgrep -x waybar && pkill -x waybar || waybar
+
     bindsym F6 exec --no-startup-id ~/.config/sway/waydroid-full-ui-toggle.sh
     bindsym F7 exec pgrep -x gammastep && pkill -x gammastep || gammastep -O 2400
     bindsym F8 exec swaync-client -t
     bindsym F9 exec "/home/iacchus/git-stuff/swaywm-stuff/focus-prev-next-window.py prev"
     bindsym F10 exec "/home/iacchus/git-stuff/swaywm-stuff/focus-prev-next-window.py next"
 
+    # # Envia a caneta para a tela do notebook (modo mesa sem tela)
+    # bindsym F11 exec swaymsg 'input "0:0:OpenTabletDriver_Virtual_Artist_Tablet" map_to_output eDP-1', focus output eDP-1
+    # # Devolve a caneta para a tela da Kamvas 13 (modo pen display)
+    # bindsym F12 exec swaymsg 'input "0:0:OpenTabletDriver_Virtual_Artist_Tablet" map_to_output "HAT Kamvas 13 0xF000000E"', focus output "HAT Kamvas 13 0xF000000E"
+
+    # # Só na tela da Kamvas
+    # bindsym $mod+F11 exec swaymsg 'input "*:Kamvas-Virtual-Tablet-Passthrough" map_to_output "HAT Kamvas 13 0xF000000E"'
+    # # Nos dois monitores
+    # bindsym $mod+F12 exec swaymsg 'input "*:Kamvas-Virtual-Tablet-Passthrough" map_to_output "*"'
+
     # Envia a caneta para a tela do notebook (modo mesa sem tela)
-    bindsym F11 exec swaymsg 'input "0:0:OpenTabletDriver_Virtual_Artist_Tablet" map_to_output eDP-1', focus output eDP-1
+    bindsym F11 exec swaymsg 'input type:tablet_tool map_to_output eDP-1', focus output eDP-1
+
     # Devolve a caneta para a tela da Kamvas 13 (modo pen display)
-    bindsym F12 exec swaymsg 'input "0:0:OpenTabletDriver_Virtual_Artist_Tablet" map_to_output "HAT Kamvas 13 0xF000000E"', focus output "HAT Kamvas 13 0xF000000E"
+    bindsym F12 exec swaymsg 'input type:tablet_tool map_to_output "HAT Kamvas 13 0xF000000E"', focus output "HAT Kamvas 13 0xF000000E"
+    bindsym $mod+F11 exec --no-startup-id ~/.config/sway/toggle-tablet-mirror.sh
+    bindsym $mod+F12 exec --no-startup-id ~/.config/sway/toggle-laptop-mirror.sh
 
     bindsym Home exec /home/iacchus/.venv/bin/swaywmctl focus-output --direction prev
     bindsym End exec /home/iacchus/.venv/bin/swaywmctl focus-output --direction next
@@ -338,12 +356,23 @@ workspace 110 output "HAT Kamvas 13 0xF000000E"
     # bindsym $mod+s exec /home/iacchus/.venv/bin/swaystroke listen
     bindsym $mod+s sticky toggle
     # bindsym $mod+d exec /home/iacchus/.venv/bin/swaystroke trigger
+    # bindsym $mod+d exec eww open tooltip_top --toggle --id top_eDP-1 --screen 0, \
+    #                exec eww open tooltip_bottom --toggle --id bottom_eDP-1 --screen 0, \
+    #                exec eww open tooltip_left --toggle --id left_eDP-1 --screen 0, \
+    #                exec eww open tooltip_top --toggle --id top_DP-1 --screen 1, \
+    #                exec eww open tooltip_bottom --toggle --id bottom_DP-1 --screen 1, \
+    #                exec eww open tooltip_left --toggle --id left_DP-1 --screen 1
+
+
     bindsym $mod+d exec eww open tooltip_top --toggle --id top_eDP-1 --screen 0, \
                    exec eww open tooltip_bottom --toggle --id bottom_eDP-1 --screen 0, \
                    exec eww open tooltip_left --toggle --id left_eDP-1 --screen 0, \
+                   exec eww open tooltip_right --toggle --id right_eDP-1 --screen 0, \
                    exec eww open tooltip_top --toggle --id top_DP-1 --screen 1, \
                    exec eww open tooltip_bottom --toggle --id bottom_DP-1 --screen 1, \
-                   exec eww open tooltip_left --toggle --id left_DP-1 --screen 1
+                   exec eww open tooltip_left --toggle --id left_DP-1 --screen 1, \
+                   exec eww open tooltip_right --toggle --id right_DP-1 --screen 1
+
     bindsym $mod+g exec /home/iacchus/.config/sway/toggle-wvkbd
     bindsym $mod+z exec $clipboardmanager
     # bindsym $mod+b exec killall -SIGUSR1 waybar
@@ -393,12 +422,13 @@ workspace 110 output "HAT Kamvas 13 0xF000000E"
     bindgesture swipe:3:right workspace next
     bindgesture swipe:3:left workspace prev
 
-    bindgesture swipe:4:up [app_id="firefox-nightly" con_id=__focused__] exec ydotool key 1:1 1:0 29:1 20:1 20:0 29:0
-    bindgesture swipe:4:down [app_id="firefox-nightly" con_id=__focused__] exec ydotool key 1:1 1:0 29:1 17:1 17:0 29:0
-    bindgesture swipe:4:right [app_id="firefox-nightly" con_id=__focused__] exec ydotool key 1:1 1:0 29:1 15:1 15:0 29:0
-    bindgesture swipe:4:left [app_id="firefox-nightly" con_id=__focused__] exec ydotool key 1:1 1:0 29:1 42:1 15:1 15:0 42:0 29:0
+    # bindgesture swipe:4:up [app_id="firefox-nightly" con_id=__focused__] exec ydotool key 1:1 1:0 29:1 20:1 20:0 29:0
+    # bindgesture swipe:4:down [app_id="firefox-nightly" con_id=__focused__] exec ydotool key 1:1 1:0 29:1 17:1 17:0 29:0
+    # bindgesture swipe:4:right [app_id="firefox-nightly" con_id=__focused__] exec ydotool key 1:1 1:0 29:1 15:1 15:0 29:0
+    # bindgesture swipe:4:left [app_id="firefox-nightly" con_id=__focused__] exec ydotool key 1:1 1:0 29:1 42:1 15:1 15:0 42:0 29:0
     # bindgesture hold:3 exec alacritty
     bindgesture hold:3 exec killall -SIGUSR1 waybar
+    bindgesture hold:4 exec --no-startup-id ~/.config/sway/toggle-tablet-mirror.sh
     # bindgesture pinch:right workspace next
     # bindgesture pinch:left workspace prev
     # bindgesture pinch:outward+left workspace prev
@@ -589,7 +619,7 @@ for_window [class="Gimp"] floating enable
 for_window [app_id="gucharmap"] floating enable, resize set width 1344px, resize set height 756px
 for_window [app_id="guvcview"] floating enable
 for_window [class="guvcview"] floating enable
-for_window [class="imv"] floating enable
+for_window [app_id="imv"] floating enable
 for_window [app_id="org.keepassxc.KeePassXC"] floating enable
 for_window [app_id="org.kde.kruler"] floating enable
 for_window [app_id="org.kde.neochat"] floating enable
@@ -607,6 +637,8 @@ for_window [app_id="it.mijorus.smile"] floating enable
 for_window [app_id="(?i)^waydroid"] border none, corner_radius 0, move workspace 99, workspace 99
 # for_window [app_id="(?i)^waydroid"] border none, corner_radius 0, move workspace waydroid
 # for_window [app_id="Waydroid"] border none, corner_radius 0
+
+for_window [app_id="kamvas-gui"] floating enable, resize set width 1344px, resize set height 756px
 
 for_window [window_type="dialog"] floating enable, fullscreen disable
 for_window [window_role="dialog"] floating enable, fullscreen disable
@@ -643,9 +675,9 @@ exec --no-startup-id swaync
 exec --no-startup-id /usr/bin/gnome-keyring-daemon --start --components=pkcs11,secrets,ssh
 exec --no-startup-id dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP
 
-exec_always --no-startup-id waybar
+exec --no-startup-id waybar
 
-# exec --no-startup-id swayosd-server
+exec --no-startup-id swayosd-server
 
 exec --no-startup-id opensnitch-ui
 exec --no-startup-id albert
@@ -687,5 +719,7 @@ exec --no-startup-id systemctl --user restart sway-window-tooltip.service
 # interception tools
 # exec_always xcape -t 150 'Control_L=Control_L|Alt_L|z'
 # exec xcape -t 150 -e 'Super_L=Super_L|R;Control_L=Control_L|F6;ISO_Level3_Shift=Control_L|L;Shift_R=Tab;Shift_L=Shift_R|Tab;Page_Down=Control_L|Tab;KP_End=Control_L|Shift_L|Tab;KP_Next=Control_L|Tab;'
+
+include ~/.config/sway/workspaces.conf
 
 include /etc/sway/config.d/*
