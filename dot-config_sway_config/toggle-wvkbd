@@ -5,21 +5,16 @@ STATE_FILE="/tmp/wvkbd.visible"
 if ! pgrep -x wvkbd-mobintl >/dev/null; then
     rm -f "$STATE_FILE"
 
-    # wvkbd-mobintl --hidden -l complete,full,special,emoji \
-    #               --landscape-layers complete,full,special,emoji \
-    #               -L 280 \
-    #               --width 810 \
-    #               --dock right &
-    wvkbd-mobintl -l complete,full,special,emoji \
-      --landscape-layers complete,full,special,emoji \
-      -L 280 \
-      --dock right \
-      --width 810 \
-      -R 3 \
-      --corner-radius 3 \
-      --no-popup \
-      --fn "NotoSans Mono 11"
-  
+    wvkbd-mobintl \
+        -l complete,emojifaces,emojihands,emojiarttech,emojinaturefood \
+        --landscape-layers complete,emojifaces,emojihands,emojiarttech,emojinaturefood \
+        -L 280 \
+        --dock right \
+        --width 810 \
+        -R 3 \
+        --corner-radius 3 \
+        --no-popup \
+        --fn "NotoSans Mono 11"
 
     sleep 0.2
     pkill -USR2 -x wvkbd-mobintl
