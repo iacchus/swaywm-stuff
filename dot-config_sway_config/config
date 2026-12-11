@@ -310,22 +310,22 @@ workspace 110 output "HAT Kamvas 13 0xF000000E"
     bindsym Print exec "/home/iacchus/git-stuff/swaywm-stuff/sway-screenshot -m output", "/usr/bin/notify-send 'whole screen screenshot' 'screenshot taken'";
     bindsym $mod+Print exec "/home/iacchus/git-stuff/swaywm-stuff/sway-screenshot -m window", "/usr/bin/notify-send 'chosen window screenshot' 'screenshot taken'";
 
-    bindsym XF86AudioPlay exec playerctl play-pause
-    bindsym XF86AudioPause exec playerctl play-pause
-    bindsym XF86AudioNext exec playerctl next
-    bindsym XF86AudioPrev exec playerctl previous
-    bindsym XF86AudioStop exec playerctl stop
-    bindsym XF86Search exec $launcher
+    # bindsym XF86AudioPlay exec playerctl play-pause
+    # bindsym XF86AudioPause exec playerctl play-pause
+    # bindsym XF86AudioNext exec playerctl next
+    # bindsym XF86AudioPrev exec playerctl previous
+    # bindsym XF86AudioStop exec playerctl stop
+    # bindsym XF86Search exec $launcher
     # bindsym XF86KbdBrightnessUp exec brightnessctl --device='hp::kbd_backlight' set +1
-    # bindsym XF86KbdBrightnessDown exec brightnessctl --device='hp::kbd_backlight' set 1-
+# bindsym XF86KbdBrightnessDown exec brightnessctl --device='hp::kbd_backlight' set 1-
 
-    bindsym XF86AudioRaiseVolume exec swayosd-client --output-volume raise --device alsa_output.pci-0000_03_00.6.analog-stereo.monitor
-    bindsym XF86AudioLowerVolume exec swayosd-client --output-volume lower --device alsa_output.pci-0000_03_00.6.analog-stereo.monitor
-    bindsym XF86AudioMute exec swayosd-client --output-volume mute-toggle --device alsa_output.pci-0000_03_00.6.analog-stereo.monitor
-    bindsym XF86AudioMicMute exec swayosd-client --input-volume mute-toggle --device alsa_input.pci-0000_03_00.6.analog-stereo
-    bindsym XF86MonBrightnessUp exec swayosd-client --brightness raise --device amdgpu_bl1
-    bindsym XF86MonBrightnessDown exec swayosd-client --brightness lower --device amdgpu_bl1
-    bindsym --release Caps_Lock exec swayosd-client --caps-lock
+# bindsym XF86AudioRaiseVolume exec swayosd-client --output-volume raise --device alsa_output.pci-0000_03_00.6.analog-stereo.monitor
+# bindsym XF86AudioLowerVolume exec swayosd-client --output-volume lower --device alsa_output.pci-0000_03_00.6.analog-stereo.monitor
+    # bindsym XF86AudioMute exec swayosd-client --output-volume mute-toggle --device alsa_output.pci-0000_03_00.6.analog-stereo.monitor
+    # bindsym XF86AudioMicMute exec swayosd-client --input-volume mute-toggle --device alsa_input.pci-0000_03_00.6.analog-stereo
+    # bindsym XF86MonBrightnessUp exec swayosd-client --brightness raise --device amdgpu_bl1
+    # bindsym XF86MonBrightnessDown exec swayosd-client --brightness lower --device amdgpu_bl1
+    # bindsym --release Caps_Lock exec swayosd-client --caps-lock
 
     floating_maximum_size -1 x -1
     floating_modifier $mod normal
@@ -382,7 +382,10 @@ workspace 110 output "HAT Kamvas 13 0xF000000E"
     # bindsym --no-repeat $mod+v exec wl-paste --no-newline | wtype -
 
     # bindsym --no-repeat --release $mod+v exec wtype -M shift -k Insert -m shift
-    bindsym --no-repeat $mod+v exec /home/iacchus/.config/sway/toggle-wvkbd
+
+    # bindsym --no-repeat $mod+v exec /home/iacchus/.config/sway/toggle-wvkbd
+    # bindsym $mod+n exec sh -c 'swaymsg -t get_tree | grep -q "\"class\": \"VNote\"" && swaymsg "[class=\"VNote\"] kill" || vnote &'
+    bindsym $mod+v exec /home/iacchus/.config/sway/toggle-vnote.sh
 
     bindsym --no-repeat --release Alt_L exec wtype -M shift -k Insert -m shift
     # bindsym --release --no-repeat Shift_R exec wl-paste --no-newline | wtype -
@@ -634,7 +637,10 @@ for_window [app_id="qalculate-gtk"] floating enable
 for_window [app_id="qalculate-qt"] floating enable
 for_window [app_id="one.alynx.showmethekey"] floating enable, sticky enable
 for_window [app_id="it.mijorus.smile"] floating enable
+for_window [app_id="surf"] floating enable, resize set width 1344px, resize set height 756px
+for_window [class="VNote"] floating enable, resize set width 1344px, resize set height 756px
 for_window [app_id="(?i)^waydroid"] border none, corner_radius 0, move workspace 99, workspace 99
+for_window [app_id="^org.webkit.app"] floating enable, resize set width 1344px, resize set height 756px
 # for_window [app_id="(?i)^waydroid"] border none, corner_radius 0, move workspace waydroid
 # for_window [app_id="Waydroid"] border none, corner_radius 0
 
@@ -695,13 +701,16 @@ exec --no-startup-id kdeconnect-indicator
 exec --no-startup-id ksnip
 
 # exec --no-startup-id ~/git-stuff/swaywmctl/alt/daemon-events.py
-exec_always --no-startup-id /home/iacchus/scripts/sway_tablet_autoswitch.sh
+# exec_always --no-startup-id /home/iacchus/scripts/sway_tablet_autoswitch.sh
 
 # exec_always --no-startup-id ~/.cargo/bin/swtchrd
 exec --no-startup-id ~/.cargo/bin/swtchrd
 
 exec --no-startup-id systemctl --user import-environment SWAYSOCK WAYLAND_DISPLAY DISPLAY
 exec --no-startup-id systemctl --user restart sway-window-tooltip.service
+
+# for_window [class="VNote"] kill
+# exec vnote
 
 # exec --no-startup-id sh -c 'wvkbd-mobintl -l complete,full,special,emoji --landscape-layers complete,full,special,emoji -L 280 & sleep 0.2 && pkill -USR1 -x wvkbd-mobintl && touch /tmp/wvkbd.hidden'
 
