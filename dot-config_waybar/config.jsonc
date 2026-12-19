@@ -8,7 +8,7 @@
     // "height": 30, // Waybar height (to be removed for auto height)
     // "height": 30, // Waybar height (to be removed for auto height)
     // "height": 14, // Waybar height (to be removed for auto height)
-    "height": 10, // Waybar height (to be removed for auto height)
+    "height": 12, // Waybar height (to be removed for auto height)
     // "width": 1280, // Waybar width
     // "spacing": 4, // Gaps between modules (4px)
     // "spacing": 5, // Gaps between modules (4px)
@@ -17,7 +17,16 @@
     // "spacing": 3, // Gaps between modules (4px)
     // "margin": 5,
     // "margin": 2,
+
     "margin": 1,
+    // "margin-top": 6,
+    // "margin-right": 6,
+    // "margin-bottom": 0,
+    // "margin-left": 6,
+    // // // "margin-top": 1,
+    // "margin-right": 1,
+    // "margin-bottom": 1,
+    // "margin-left": 1,
     // Choose the order of the modules
     // "mode": "hide",
     "mode": "dock",
@@ -31,6 +40,7 @@
         "sway/scratchpad",
         "custom/media",
         "pulseaudio",
+        "custom/keyd",
         "custom/wheel-top",
         "custom/wheel-bottom",
         "custom/tablet-profile"
@@ -64,6 +74,12 @@
         // "clock,
         "custom/power"
     ],
+    "custom/keyd": {
+      "exec": "~/.config/waybar/keyd.py",
+      "return-type": "json",
+      "restart-interval": 3,
+      "on-click": "keyd reload"
+    },
     // Modules configuration
     "custom/wheel-top": {
         "exec": "cat /tmp/waybar_wheel_top.json 2>/dev/null || echo '{\"text\":\"\"}'",

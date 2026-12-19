@@ -6,6 +6,10 @@ window {
     font-size: 14px;
     /* height: 30px; */
 }
+#custom-keyd.active {
+  color: #f9e2af;
+  font-weight: 600;
+}
 
 #custom-wheel-top,
 #custom-wheel-bottom {
