@@ -13,15 +13,16 @@
   :stacking "overlay"
   :focusable false
   (box :class "tooltip_top-box"
+       :visible {arraylength(tooltip_top_items) > 0}
        ; :hexpand true
        :halign "center"
-    (box :space-evenly false
-         :halign "center"
-         :valign "center"
-         :spacing 8
-      (for item in tooltip_top_items
-        (label :class "tt-item ${item.class}"
-               :text {item.text})))))
+       (box :space-evenly false
+            :halign "center"
+            :valign "center"
+            :spacing 8
+            (for item in tooltip_top_items
+                 (label :class "tt-item ${item.class}"
+                        :text {item.text})))))
 
 (defwindow tooltip_left
   :geometry (geometry :x "6px"
@@ -37,17 +38,17 @@
        :visible tooltip_left_visible
        :vexpand true
        ; :valign "top"
-    (box :orientation "v"
-         :space-evenly false
-         :halign "center"
-         :valign "center"
-         :spacing 8
-      (label :class "tt-item icon"
-             :angle 90
-             :text tooltip_left_icon)
-      (label :class "tt-item value-pill"
-             :angle 90
-             :text tooltip_left_title))))
+       (box :orientation "v"
+            :space-evenly false
+            :halign "center"
+            :valign "center"
+            :spacing 8
+            (label :class "tt-item icon"
+                   :angle 90
+                   :text tooltip_left_icon)
+            (label :class "tt-item value-pill"
+                   :angle 90
+                   :text tooltip_left_title))))
 
 (defwindow tooltip_bottom
   :geometry (geometry :x "0px"
@@ -58,38 +59,13 @@
   :stacking "overlay"
   :focusable false
   (box :class "tooltip_bottom-box"
+       :visible {arraylength(tooltip_bottom_items) > 0}
        ; :hexpand true
        :halign "center"
-    (box :space-evenly false
-         :halign "center"
-         :valign "center"
-         :spacing 6
-      (for item in tooltip_bottom_items
-        (label :class "ws-item ${item.class}"
-               :text {item.text})))))
-
-
-
-(defvar mirror_tablet_on false)
-(defvar mirror_laptop_on false)
-
-(defwindow tooltip_right
-  :geometry (geometry :x "6px"
-                      :y "6px"
-                      :width "190px"
-                      :height "64px"
-                      :anchor "top right")
-  :stacking "overlay"
-  :focusable false
-  (box :class "tooltip_right-box"
-       :orientation "v"
-       :space-evenly false
-       :spacing 6
-    (box :space-evenly false :spacing 8
-      (label :class "label" :text "Kamvas Mirror:")
-      (label :class {mirror_tablet_on ? "status-on" : "status-off"}
-             :text {mirror_tablet_on ? "ON" : "OFF"}))
-    (box :space-evenly false :spacing 8
-      (label :class "label" :text "Laptop Mirror:")
-      (label :class {mirror_laptop_on ? "status-on" : "status-off"}
-             :text {mirror_laptop_on ? "ON" : "OFF"}))))
+       (box :space-evenly false
+            :halign "center"
+            :valign "center"
+            :spacing 6
+            (for item in tooltip_bottom_items
+                 (label :class "ws-item ${item.class}"
+                        :text {item.text})))))

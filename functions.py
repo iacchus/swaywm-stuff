@@ -33,23 +33,40 @@ def _get_active_windows() -> dict[str, str]:
     return windows
 
 
+def _is_temp_left_id(wid: str, wname: str) -> bool:
+    """Return True for daemon-managed temporary tooltip_left IDs (e.g. left_0, left_1)."""
+    return wname == "tooltip_left" and wid.startswith("left_") and wid.removeprefix("left_").isdigit()
+
+
 def _has_permanent_left_windows(active_windows: dict[str, str]) -> bool:
     """Return True when external tooltip_left instances (e.g. left_eDP-1) are open."""
     for wid, wname in active_windows.items():
-        if wname == "tooltip_left" and not wid.removeprefix("left_").isdigit():
+        if wname == "tooltip_left" and not _is_temp_left_id(wid, wname):
             return True
     return False
+
+
+def _collect_temp_left_ids(active_windows: dict[str, str]) -> list[str]:
+    """Return all active temporary tooltip_left IDs (tracked or orphaned)."""
+    tracked = set(_open_ids)
+    return [
+        wid
+        for wid, wname in active_windows.items()
+        if wid in tracked or _is_temp_left_id(wid, wname)
+    ]
 
 
 def _close_tooltips(expected_gen: int) -> None:
     """Close daemon-managed tooltip_left instances if no newer update superseded this timer."""
     global _open_ids
     with _lock:
-        if expected_gen != _timer_gen or not _open_ids:
+        if expected_gen != _timer_gen:
             return
-        ids_to_close = _open_ids
+        active_windows = _get_active_windows()
+        ids_to_close = _collect_temp_left_ids(active_windows)
         _open_ids = []
-        _eww_run(["close", *ids_to_close])
+        if ids_to_close:
+            _eww_run(["close", *ids_to_close])
 
 
 def hide_tooltip2() -> None:
@@ -60,16 +77,14 @@ def hide_tooltip2() -> None:
         if _close_timer is not None:
             _close_timer.cancel()
             _close_timer = None
-
         _eww_run(["update", "tooltip_left_visible=false"])
-
-        # Only close temporary daemon-managed windows; keep permanent ($mod+d) windows open
-        if _open_ids:
-            active_windows = _get_active_windows()
-            to_close = [wid for wid in _open_ids if wid in active_windows]
-            _open_ids = []
-            if to_close:
-                _eww_run(["close", *to_close])
+        # Close all temporary daemon-managed windows (including orphaned left_0/left_1);
+        # keep permanent ($mod+d) windows open.
+        active_windows = _get_active_windows()
+        to_close = _collect_temp_left_ids(active_windows)
+        _open_ids = []
+        if to_close:
+            _eww_run(["close", *to_close])
 
 
 def show_tooltip2(
@@ -105,7 +120,7 @@ def show_tooltip2(
 
         # If permanent ($mod+d) windows are open, do not open/close temporary left_0/left_1
         if _has_permanent_left_windows(active_windows):
-            leftover = [wid for wid in _open_ids if wid in active_windows]
+            leftover = _collect_temp_left_ids(active_windows)
             _open_ids = []
             if leftover:
                 _eww_run(["close", *leftover])
@@ -116,7 +131,11 @@ def show_tooltip2(
 
         # 2. Open only temporary window IDs that are not already open
         desired_ids = [f"left_{screen}" for screen in screens]
-        stale_ids = [wid for wid in _open_ids if wid in active_windows and wid not in desired_ids]
+        stale_ids = [
+            wid
+            for wid in _collect_temp_left_ids(active_windows)
+            if wid not in desired_ids
+        ]
         if stale_ids:
             _eww_run(["close", *stale_ids])
 
