@@ -299,11 +299,17 @@ workspace 110 output "HAT Kamvas 13 0xF000000E"
     bindsym Next  exec /home/iacchus/.venv/bin/swaywmctl focus-workspace --direction next
 
     bindsym $mod+Return exec /home/iacchus/.venv/bin/swaywmctl focus-empty-workspace
+    # $mod + Home: move window to the next empty workspace moving focus to that workspace
     bindsym $mod+Home exec /home/iacchus/.venv/bin/swaywmctl move-window-to-workspace --direction empty --focus
+    # $mod + End: move window to the next empty workspace keeping focus to the current workspace
     bindsym $mod+End exec /home/iacchus/.venv/bin/swaywmctl move-window-to-workspace --direction empty --no-focus
+    # $mod + Page_Up: move window to the next workspace moving focus to that workspace
     bindsym $mod+Prior exec /home/iacchus/.venv/bin/swaywmctl move-window-to-workspace --direction prev --focus
+    # $mod + Page_Down: move window to the previous workspace moving focus to that workspace
     bindsym $mod+Next exec /home/iacchus/.venv/bin/swaywmctl move-window-to-workspace --direction next --focus
+    # Control + Page_Up: move window to the next output, keeping focus on the current output
     bindsym Control+Prior exec /home/iacchus/.venv/bin/swaywmctl move-window-to-output --direction next --no-focus
+    # Control + Page_Down: move window to the next output, moving the Focus to that output
     bindsym Control+Next exec /home/iacchus/.venv/bin/swaywmctl move-window-to-output --direction next --focus
 
     bindsym Control+Print exec "/home/iacchus/git-stuff/swaywm-stuff/sway-screenshot -m region", "/usr/bin/notify-send 'region screenshot' 'screenshot taken'";
@@ -455,7 +461,6 @@ workspace 110 output "HAT Kamvas 13 0xF000000E"
 
 # # Start drawing the gesture immediately on button press
 # bindsym --whole-window button8 exec swaystroke trigger --start
-bindsym --whole-window button8 exec /home/iacchus/.venv/bin/swaystroke trigger
 # bindsym --whole-window button8 exec /home/iacchus/.venv/bin/swaystroke trigger --start
 # bindsym --whole-window button9 exec pcmanfm
 # # Finish drawing the gesture on button release
@@ -495,8 +500,10 @@ bindsym --whole-window button8 exec /home/iacchus/.venv/bin/swaystroke trigger
     bindsym $mod+Shift+Right move right
     # bindsym $mod+Shift+Left move container to workspace prev, workspace prev
     # bindsym $mod+Shift+Right move container to workspace next, workspace next
-    bindsym $mod+KP_Left move container to workspace prev, workspace prev
-    bindsym $mod+KP_Right move container to workspace next, workspace next
+    # bindsym $mod+KP_Left move container to workspace prev, workspace prev
+    # bindsym $mod+KP_Right move container to workspace next, workspace next
+    bindsym $mod+Left move container to workspace prev, workspace prev
+    bindsym $mod+Right move container to workspace next, workspace next
 #
 # Workspaces:
 #
@@ -622,6 +629,7 @@ for_window [class="Gimp"] floating enable
 for_window [app_id="gucharmap"] floating enable, resize set width 1344px, resize set height 756px
 for_window [app_id="guvcview"] floating enable
 for_window [class="guvcview"] floating enable
+for_window [class="scrcpy"] floating enable
 for_window [app_id="imv"] floating enable
 for_window [app_id="org.keepassxc.KeePassXC"] floating enable
 for_window [app_id="org.kde.kruler"] floating enable
@@ -645,6 +653,7 @@ for_window [app_id="^org.webkit.app"] floating enable, resize set width 1344px, 
 # for_window [app_id="Waydroid"] border none, corner_radius 0
 
 for_window [app_id="kamvas-gui"] floating enable, resize set width 1344px, resize set height 756px
+# for_window [app_id="swaypie-gui"] floating enable, resize set width 1344px, resize set height 756px
 
 for_window [window_type="dialog"] floating enable, fullscreen disable
 for_window [window_role="dialog"] floating enable, fullscreen disable
