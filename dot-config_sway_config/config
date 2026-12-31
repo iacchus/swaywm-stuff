@@ -146,11 +146,12 @@ exec swayidle -w \
 # You can get the names of your inputs by running: swaymsg -t get_inputs
 # Read `man 5 sway-input` for more information about this section.
 
-# input type:keyboard {
-#   xkb_layout br,us
-#   xkb_options grp:rctrl_toggle;
-#   # xkb_options compose:menu
-# }
+input type:keyboard {
+  xkb_layout br,us
+  xkb_options grp:rctrl_toggle,compose:menu
+  # xkb_options compose:menu
+}
+
 input "4012:2782:keyd_virtual_keyboard" {
     xkb_layout "us"
     # xkb_variant "intl"
@@ -449,49 +450,10 @@ workspace 110 output "HAT Kamvas 13 0xF000000E"
     bindgesture swipe:3:right workspace next
     bindgesture swipe:3:left workspace prev
 
-    # bindgesture swipe:4:up [app_id="firefox-nightly" con_id=__focused__] exec ydotool key 1:1 1:0 29:1 20:1 20:0 29:0
-    # bindgesture swipe:4:down [app_id="firefox-nightly" con_id=__focused__] exec ydotool key 1:1 1:0 29:1 17:1 17:0 29:0
-    # bindgesture swipe:4:right [app_id="firefox-nightly" con_id=__focused__] exec ydotool key 1:1 1:0 29:1 15:1 15:0 29:0
-    # bindgesture swipe:4:left [app_id="firefox-nightly" con_id=__focused__] exec ydotool key 1:1 1:0 29:1 42:1 15:1 15:0 42:0 29:0
-    # bindgesture hold:3 exec alacritty
     bindgesture hold:3 exec killall -SIGUSR1 waybar
     bindgesture hold:4 exec --no-startup-id ~/.config/sway/toggle-tablet-mirror.sh
-    # bindgesture pinch:right workspace next
-    # bindgesture pinch:left workspace prev
-    # bindgesture pinch:outward+left workspace prev
 
-    # bindgesture hold [app_id="firefox-nightly" con_id=__focused__] exec ydotool key 1:1 1:0 29:1 42:1 15:1 15:0 42:0 29:0
-    # bindgesture hold exec alacritty
-    # bindgesture -exact swipe:up+down exec alacritty
-    # bindgesture swipe:up+down exec alacritty
 
-    # bindgesture [app_id="firefox-nightly" con_id=__focused__] {
-    #   swipe:up exec ydotool key 1:1 1:0 29:1 20:1 20:0 29:0
-    #   swipe:down exec ydotool key 1:1 1:0 29:1 17:1 17:0 29:0
-    #   swipe:right exec ydotool key 1:1 1:0 29:1 15:1 15:0 29:0
-    #   swipe:left exec ydotool key 1:1 1:0 29:1 42:1 15:1 15:0 42:0 29:0
-    # }
-
-# bindsym --whole-window $mod+button1 exec /home/iacchus/.venv/bin/swaystroke trigger --start
-# bindsym --release button1 exec /home/iacchus/.venv/bin/swaystroke trigger --stop
-# bindsym $mod+backslash exec /home/iacchus/.venv/bin/swaystroke trigger --start
-# bindsym --release $mod+backslash exec /home/iacchus/.venv/bin/swaystroke trigger --stop
-
-# # Start drawing the gesture immediately on button press
-# bindsym --whole-window button8 exec swaystroke trigger --start
-# bindsym --whole-window button8 exec /home/iacchus/.venv/bin/swaystroke trigger --start
-# bindsym --whole-window button9 exec pcmanfm
-# # Finish drawing the gesture on button release
-# bindsym --release button8 exec /home/iacchus/.venv/bin/swaystroke trigger --stop
-# bindsym --release --whole-window button8 exec /home/iacchus/.venv/bin/swaystroke trigger --stop
-# bindsym --release --whole-window button8 exec swaystroke trigger --stop
-#
-# # Start drawing the gesture immediately on button press
-# bindsym button9 exec swaystroke trigger --start
-# # Finish drawing the gesture on button release
-# bindsym --release button9 exec swaystroke trigger --stop
-
-# bindsym --whole-window button8 exec pcmanfm
 
 # Moving around:
 #
@@ -670,7 +632,8 @@ for_window [app_id="^org.webkit.app"] floating enable, resize set width 1344px, 
 # for_window [app_id="(?i)^waydroid"] border none, corner_radius 0, move workspace waydroid
 # for_window [app_id="Waydroid"] border none, corner_radius 0
 
-for_window [app_id="kamvas-gui"] floating enable, resize set width 1344px, resize set height 756px
+# for_window [app_id="kamvas-gui"] floating enable, resize set width 1344px, resize set height 756px
+for_window [app_id="kamvas-gui"] floating enable
 # for_window [app_id="swaypie-gui"] floating enable, resize set width 1344px, resize set height 756px
 
 for_window [window_type="dialog"] floating enable, fullscreen disable
