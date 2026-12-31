@@ -19,7 +19,8 @@ window {
 }
 
 #custom-wheel-top,
-#custom-wheel-bottom {
+#custom-wheel-bottom,
+#custom-wheel-knob {
     padding: 0 10px;
     /* margin: 0 4px; */
     margin-left: 2px;

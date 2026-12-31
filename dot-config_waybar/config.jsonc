@@ -43,6 +43,7 @@
         "custom/keyd",
         "custom/wheel-top",
         "custom/wheel-bottom",
+        "custom/wheel-knob",
         "custom/tablet-profile"
         //"sway/window"
         // "clock"
@@ -99,6 +100,14 @@
         "hide-empty-text": true,
         "signal": 9,
         "interval": "once"
+    },
+    "custom/wheel-knob": {
+      "format": "{}",
+      "return-type": "json",
+      "exec": "cat /tmp/waybar_wheel_knob.json 2>/dev/null || echo '{\"text\":\"\",\"class\":\"hidden\"}'",
+      "signal": 11,
+      "on-click": "echo 'cycle_knob' > /tmp/tablet_binder_cmd",
+      "on-click-right": "echo 'cycle_knob_prev' > /tmp/tablet_binder_cmd"
     },
     "custom/tablet-profile": {
         "exec": "cat /tmp/waybar_tablet_profile.json 2>/dev/null || echo '{\"text\":\"\"}'",

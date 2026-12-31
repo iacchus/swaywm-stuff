@@ -146,10 +146,27 @@ exec swayidle -w \
 # You can get the names of your inputs by running: swaymsg -t get_inputs
 # Read `man 5 sway-input` for more information about this section.
 
-input type:keyboard {
-  xkb_layout br,us
-  xkb_options grp:rctrl_toggle;
-  # xkb_options compose:menu
+# input type:keyboard {
+#   xkb_layout br,us
+#   xkb_options grp:rctrl_toggle;
+#   # xkb_options compose:menu
+# }
+input "4012:2782:keyd_virtual_keyboard" {
+    xkb_layout "us"
+    # xkb_variant "intl"
+    xkb_variant "altgr-intl"
+    # xkb_options "compose:rctrl"
+    # xkb_options grp:rctrl_toggle;
+    # xkb_options fkeys:basic_13-24
+}
+
+input "9610:268:BY_Tech_Gaming_Keyboard" {
+    xkb_layout "us"
+    # xkb_variant "intl"
+    xkb_variant "altgr-intl"
+    # xkb_options "compose:rctrl"
+    # xkb_options grp:rctrl_toggle;
+    # xkb_options fkeys:basic_13-24
 }
 
 # Huion
@@ -161,14 +178,14 @@ input "1:1:Kamvas-Virtual-Macro-Keyboard" {
     xkb_layout "us"
 }
 
-input type:pointer {
-  middle_emulation enabled
-  accel_profile "flat" # disable mouse acceleration (enabled by default; to set it manually, use "adaptive" instead of "flat")
-  # accel_profile "adaptive"
-  pointer_accel 1 # set mouse sensitivity (between -1 and 1)
-  # calibration_matrix 2.0 0.0 0.0 0.0 2.0 0.0
-  calibration_matrix 3.0 0.0 0.0 0.0 3.0 0.0
-}
+# input type:pointer {
+#   middle_emulation enabled
+#   accel_profile "flat" # disable mouse acceleration (enabled by default; to set it manually, use "adaptive" instead of "flat")
+#   # accel_profile "adaptive"
+#   pointer_accel 1 # set mouse sensitivity (between -1 and 1)
+#   # calibration_matrix 2.0 0.0 0.0 0.0 2.0 0.0
+#   calibration_matrix 3.0 0.0 0.0 0.0 3.0 0.0
+# }
 
 # input type:pointer {
 #   middle_emulation enabled
@@ -179,7 +196,8 @@ input type:pointer {
 #   calibration_matrix 3.0 0.0 0.0 0.0 3.0 0.0
 # }
 
-input "13947:6425:USB_Receiver_USB_Receiver" {
+# input "13947:6425:USB_Receiver_USB_Receiver" {
+input "367b:1919:USB_Receiver_USB_Receiver" {
   middle_emulation enabled
   accel_profile "flat" # disable mouse acceleration (enabled by default; to set it manually, use "adaptive" instead of "flat")
   # accel_profile "adaptive"
