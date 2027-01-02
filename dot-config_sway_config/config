@@ -423,11 +423,12 @@ bindsym SunProps nop
   
     # bindsym --release $mod exec killall -SIGUSR1 waybar
     # bindsym --release Alt_L exec killall -SIGUSR1 waybar
-    bindsym --release Control_L [app_id="firefox-nightly" con_id=__focused__] exec ydotool key 29:1 56:1 44:1 44:0 56:0 29:0
-    bindsym --release Control_R [app_id="firefox-nightly" con_id=__focused__] exec ydotool key 29:1 56:1 44:1 44:0 56:0 29:0
+    # bindsym --release Control_L [app_id="firefox-nightly" con_id=__focused__] exec ydotool key 29:1 56:1 44:1 44:0 56:0 29:0
+    # bindsym --release Control_R [app_id="firefox-nightly" con_id=__focused__] exec ydotool key 29:1 56:1 44:1 44:0 56:0 29:0
     # bindsym --release ISO_Level3_Shift [app_id="firefox-nightly" con_id=__focused__] exec ydotool key 29:1 38:1 38:0 29:0
     bindsym --release Menu floating toggle
     bindsym --release XF86MenuKB floating toggle
+    bindsym --release Control_L floating toggle
     # bindsym Menu floating toggle
     # bindsym --release Super_L exec albert toggle
 
