@@ -261,6 +261,9 @@ workspace 110 output "HAT Kamvas 13 0xF000000E"
 # assign [class="org.kde.krita"] workspace 101
 # assign [class="krita"] workspace 101
 
+# fix for krita's rotate
+bindsym SunFront nop
+bindsym SunProps nop
 # input "type:pointing_stick" {
 #     # Ajuste a velocidade (padrão atual está em 1.0, o que pode ser muito rápido)
 #     pointer_accel 0
@@ -284,33 +287,19 @@ workspace 110 output "HAT Kamvas 13 0xF000000E"
     bindsym F2 exec $webbrowser
     bindsym F3 exec $noteedditor
     bindsym F4 exec $filemanager
-    # bindsym F5 exec --no-startup-id waybar
-    # bindsym Control+F5 exec killall waybar, exec --no-startup-id waybar
     bindsym F5 exec pgrep -x waybar && pkill -x waybar || waybar
 
     bindsym F6 exec --no-startup-id ~/.config/sway/waydroid-full-ui-toggle.sh
     bindsym F7 exec pgrep -x gammastep && pkill -x gammastep || gammastep -O 2400
-    bindsym F8 exec swaync-client -t
-    bindsym F9 exec "/home/iacchus/git-stuff/swaywm-stuff/focus-prev-next-window.py prev"
-    bindsym F10 exec "/home/iacchus/git-stuff/swaywm-stuff/focus-prev-next-window.py next"
-
-    # # Envia a caneta para a tela do notebook (modo mesa sem tela)
-    # bindsym F11 exec swaymsg 'input "0:0:OpenTabletDriver_Virtual_Artist_Tablet" map_to_output eDP-1', focus output eDP-1
-    # # Devolve a caneta para a tela da Kamvas 13 (modo pen display)
-    # bindsym F12 exec swaymsg 'input "0:0:OpenTabletDriver_Virtual_Artist_Tablet" map_to_output "HAT Kamvas 13 0xF000000E"', focus output "HAT Kamvas 13 0xF000000E"
-
-    # # Só na tela da Kamvas
-    # bindsym $mod+F11 exec swaymsg 'input "*:Kamvas-Virtual-Tablet-Passthrough" map_to_output "HAT Kamvas 13 0xF000000E"'
-    # # Nos dois monitores
-    # bindsym $mod+F12 exec swaymsg 'input "*:Kamvas-Virtual-Tablet-Passthrough" map_to_output "*"'
+    bindsym F8 exec /home/iacchus/.venv/bin/swaypie open --profile default --transport auto
 
     # Envia a caneta para a tela do notebook (modo mesa sem tela)
-    bindsym F11 exec swaymsg 'input type:tablet_tool map_to_output eDP-1', focus output eDP-1
+    bindsym F9 exec swaymsg 'input type:tablet_tool map_to_output eDP-1', focus output eDP-1
 
     # Devolve a caneta para a tela da Kamvas 13 (modo pen display)
-    bindsym F12 exec swaymsg 'input type:tablet_tool map_to_output "HAT Kamvas 13 0xF000000E"', focus output "HAT Kamvas 13 0xF000000E"
-    bindsym $mod+F11 exec --no-startup-id ~/.config/sway/toggle-tablet-mirror.sh
-    bindsym $mod+F12 exec --no-startup-id ~/.config/sway/toggle-laptop-mirror.sh
+    bindsym F10 exec swaymsg 'input type:tablet_tool map_to_output "HAT Kamvas 13 0xF000000E"', focus output "HAT Kamvas 13 0xF000000E"
+    bindsym $mod+F9 exec --no-startup-id ~/.config/sway/toggle-tablet-mirror.sh
+    bindsym $mod+F10 exec --no-startup-id ~/.config/sway/toggle-laptop-mirror.sh
 
     bindsym Home exec /home/iacchus/.venv/bin/swaywmctl focus-output --direction prev
     bindsym End exec /home/iacchus/.venv/bin/swaywmctl focus-output --direction next
@@ -518,8 +507,8 @@ workspace 110 output "HAT Kamvas 13 0xF000000E"
     bindsym $mod+F6 exec /home/iacchus/.venv/bin/swaywmctl focus-workspace --number 106
     bindsym $mod+F7 exec /home/iacchus/.venv/bin/swaywmctl focus-workspace --number 107
     bindsym $mod+F8 exec /home/iacchus/.venv/bin/swaywmctl focus-workspace --number 108
-    bindsym $mod+F9 exec /home/iacchus/.venv/bin/swaywmctl focus-workspace --number 109
-    bindsym $mod+F10 exec /home/iacchus/.venv/bin/swaywmctl focus-workspace --number 110
+    # bindsym $mod+F9 exec /home/iacchus/.venv/bin/swaywmctl focus-workspace --number 109
+    # bindsym $mod+F10 exec /home/iacchus/.venv/bin/swaywmctl focus-workspace --number 110
     # Move focused container to workspace on second monitor (DP-1: 101-110)
     bindsym $mod+Shift+F1 exec /home/iacchus/.venv/bin/swaywmctl move-window-to-workspace --number 101 --focus
     bindsym $mod+Shift+F2 exec /home/iacchus/.venv/bin/swaywmctl move-window-to-workspace --number 102 --focus
@@ -635,6 +624,7 @@ for_window [app_id="^org.webkit.app"] floating enable, resize set width 1344px, 
 # for_window [app_id="kamvas-gui"] floating enable, resize set width 1344px, resize set height 756px
 for_window [app_id="kamvas-gui"] floating enable
 # for_window [app_id="swaypie-gui"] floating enable, resize set width 1344px, resize set height 756px
+ # for_window [app_id="swaypie-gui"] floating enable
 
 for_window [window_type="dialog"] floating enable, fullscreen disable
 for_window [window_role="dialog"] floating enable, fullscreen disable

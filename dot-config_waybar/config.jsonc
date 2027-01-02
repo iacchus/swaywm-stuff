@@ -102,12 +102,13 @@
         "interval": "once"
     },
     "custom/wheel-knob": {
-      "format": "{}",
+      "exec": "cat /tmp/waybar_wheel_knob.json 2>/dev/null || echo '{\"text\":\"\"}'",
+      "on-click": "[ -p /tmp/tablet_binder_cmd ] && echo 'cycle_knob' > /tmp/tablet_binder_cmd",
+      "on-click-right": "[ -p /tmp/tablet_binder_cmd ] && echo 'cycle_knob_prev' > /tmp/tablet_binder_cmd",
       "return-type": "json",
-      "exec": "cat /tmp/waybar_wheel_knob.json 2>/dev/null || echo '{\"text\":\"\",\"class\":\"hidden\"}'",
+      "hide-empty-text": true,
       "signal": 11,
-      "on-click": "echo 'cycle_knob' > /tmp/tablet_binder_cmd",
-      "on-click-right": "echo 'cycle_knob_prev' > /tmp/tablet_binder_cmd"
+      "interval": "once"
     },
     "custom/tablet-profile": {
         "exec": "cat /tmp/waybar_tablet_profile.json 2>/dev/null || echo '{\"text\":\"\"}'",
